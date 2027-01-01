@@ -5,7 +5,7 @@
 <div class="box"><b>🎓 Bikrant ku Sikhao</b><input id="tQ" placeholder="Question"><input id="tA" placeholder="Answer"><button onclick="sikhao()">Sikhao +10 🪙</button></div>
 <div class="box"><b>📒 Dairy 2027</b><input id="dName" placeholder="Nama"><input id="dDate" type="date"><input id="dNote" placeholder="Note / To-Do"><button onclick="saveDairy()">Save Dairy</button><div id="dList"></div></div><div class="foot">KPDH • Bikrant AI 1.1 + Gemini • Made in Odisha ❤️</div></div>
 <script>
-const GEMINI_KEY = "PASTE_TUMA_KEY_ETHE";
+const GEMINI_KEY = "AQ.Ab8RN6I0rN4Z4ITtAEq880U7JzIBVdI_nel5wsUCow_YFEMdYA";
 let brain=JSON.parse(localStorage.getItem("bikrant_brain")||"{}");let coin=parseInt(localStorage.getItem("bikrant_coin")||"0");
 function upd(){document.getElementById("coin").innerText=coin;document.getElementById("mem").innerText=Object.keys(brain).length;}upd();
 function add(t,c){let d=document.createElement("div");d.className=c;d.innerText=t;document.getElementById("chat").appendChild(d);}
