@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bikrant AI</title>
-<style>body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px}h1{color:#38bdf8}input{width:90%;max-width:400px;padding:14px;border-radius:10px;border:none;font-size:18px}button{padding:12px 16px;margin:6px;border:none;border-radius:10px;background:#38bdf8;font-size:16px;font-weight:bold}button.v{background:#f59e0b}button.s{background:#22c55e}button.h{background:#a855f7}button.p{background:#ef4444;color:white}#box{background:white;color:black;padding:18px;border-radius:14px;margin-top:18px;max-width:520px;margin-left:auto;margin-right:auto;text-align:left;font-size:18px;line-height:1.6}a.g{display:block;background:#22c55e;color:white;text-align:center;padding:13px;border-radius:10px;text-decoration:none;margin-top:12px;font-weight:bold}.his{background:#f1f5f9;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer}.pdfbtn{background:#ef4444;color:white;padding:12px;border-radius:10px;border:none;width:100%;margin-top:12px;font-weight:bold;font-size:16px}</style></head>
+<style>body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px}h1{color:#38bdf8}input{width:90%;max-width:400px;padding:14px;border-radius:10px;border:none;font-size:18px}button{padding:12px 16px;margin:6px;border:none;border-radius:10px;background:#38bdf8;font-size:16px;font-weight:bold}button.v{background:#f59e0b}button.s{background:#22c55e}button.h{background:#a855f7}button.p{background:#ef4444;color:white}#box{background:white;color:black;padding:18px;border-radius:14px;margin-top:18px;max-width:520px;margin-left:auto;margin-right:auto;text-align:left;font-size:18px;line-height:1.6}a.g{display:block;background:#22c55e;color:white;text-align:center;padding:13px;border-radius:10px;text-decoration:none;margin-top:12px;font-weight:bold}.his{background:#f1f5f9;padding:8px 10px;border-radius:8px;margin:5px 0}.pdfbtn{background:#ef4444;color:white;padding:12px;border-radius:10px;border:none;width:100%;margin-top:12px;font-weight:bold;font-size:16px}</style></head>
 <body>
 <h1>🤖 Bikrant AI</h1>
 <p>Math | Veda | Science | History | PDF</p>
@@ -10,47 +10,31 @@
 <button class="s" onclick="science()">🔬 Science</button>
 <button class="h" onclick="showHis()">🕘 History</button>
 <button class="p" onclick="makePDF()">📄 PDF</button>
-<div id="box">Namaskar! Tuma Sabu Search Mu Mane Rakhibi. PDF Bhi Bahariba.</div>
+<div id="box">Namaskar! Science History ku Bhi PDF Karipariba.</div>
 <script>
-var VEDAS=[["Rig Veda","Sabuthu Puruna Veda. 1028 Sukta. Agni, Indra, Surya nka stuti."],["Yajur Veda","Yajna bidhi Veda. Kema karma kariba sikhae."],["Sama Veda","Gana ra Veda. Mantra ku sura re gaiba."],["Atharva Veda","Gharelau upachara, raksha, aau jibana bidya."]];
-var SCI=[["🧪 Physics","Bal = Bhaar x Twaran (F=ma). Gati, Bijuli, Prakash, Sabda - Sabu Physics."],["⚗️ Chemistry","Pani = H2O. Acid + Base = Labaṇa + Pani. Periodic Table re 118 Tatwa achhi."],["🧬 Biology","Manisa Sarira re 206 Hada, Hrudaya Dine 1 Lakh Thara Dhak Dhak Kare."],["🌍 Pruthibi","Pruthibi Surya ku 365 Dina re Gote Thara Bulle."]];
+var VEDAS=[["Rig Veda","Sabuthu Puruna Veda. 1028 Sukta."],["Yajur Veda","Yajna bidhi Veda."],["Sama Veda","Gana ra Veda."],["Atharva Veda","Gharelau upachara Veda."]];
+var SCI=[["🧪 Physics","Bal = Bhaar x Twaran (F=ma)."],["⚗️ Chemistry","Pani = H2O. Periodic Table re 118 Tatwa."],["🧬 Biology","Manisa Sarira re 206 Hada."],["🌍 Pruthibi","Pruthibi Surya ku 365 Dina re Bulle."]];
 function saveHis(q){var h=JSON.parse(localStorage.getItem('bikrant_his')||'[]');h.unshift(q+" - "+new Date().toLocaleString());if(h.length>20) h=h.slice(0,20);localStorage.setItem('bikrant_his',JSON.stringify(h));}
-function showHis(){var h=JSON.parse(localStorage.getItem('bikrant_his')||'[]');if(h.length==0){document.getElementById('box').innerHTML="History Khali Achhi. Agya Kichhi Search Karo!";return;}var s="<h3>🕘 Tuma Search History</h3>";h.forEach(function(x){s+="<div class='his' onclick=\"document.getElementById('q').value='"+x.split(' - ')[0].replace(/'/g,'')+"';go()\">"+x+"</div>";});s+="<br><button onclick=\"localStorage.removeItem('bikrant_his');showHis()\">🗑️ History Delete Karo</button>";document.getElementById('box').innerHTML=s;}
-function pdfBtn(){return "<br><button class='pdfbtn' onclick='makePDF()'>📄 E Answer ku PDF Karo</button>";}
-function makePDF(){
-var content=document.getElementById('box').innerHTML;
-var w=window.open('','','width=800,height=600');
-w.document.write('<html><head><title>Bikrant AI - PDF</title></head><body style="font-family:Arial;padding:30px"><h1>🤖 Bikrant AI</h1><hr>'+content+'<hr><p>Bikrant AI - Math | Veda | Science</p></body></html>');
-w.document.close();w.focus();
-setTimeout(function(){w.print();},500);
+function pdfBtn(){return "<br><button class='pdfbtn' onclick='makePDF()'>📄 Eta ku PDF Karo</button>";}
+function makePDF(){var c=document.getElementById('box').innerHTML;var w=window.open('','','width=800,height=600');w.document.write('<html><body style="font-family:Arial;padding:30px"><h1>🤖 Bikrant AI - Report</h1><hr>'+c+'<hr><p>Bikrant AI</p></body></html>');w.document.close();w.focus();setTimeout(function(){w.print();},500);}
+function showHis(){
+var h=JSON.parse(localStorage.getItem('bikrant_his')||'[]');
+if(h.length==0){document.getElementById('box').innerHTML="History Khali Achhi. Agya Kichhi Search Karo!";return;}
+var s="<h3>🕘 Tuma Search History</h3>";
+h.forEach(function(x){s+="<div class='his'>"+x+"</div>";});
+s+="<br><button onclick=\"localStorage.removeItem('bikrant_his');showHis()\">🗑️ Delete</button>";
+document.getElementById('box').innerHTML=s+pdfBtn();
 }
 function go(){
-var q=document.getElementById('q').value.trim();
-if(!q) return;
-saveHis(q);
+var q=document.getElementById('q').value.trim();if(!q) return;saveHis(q);
 var low=q.toLowerCase();
-if(low.includes('veda')||low.includes('ved')){veda();return;}
-if(low.includes('science')||low.includes('physics')||low.includes('chemistry')||low.includes('biology')||low.includes('bigyan')){science();return;}
+if(low.includes('veda')){veda();return;}
+if(low.includes('science')||low.includes('physics')||low.includes('chemistry')||low.includes('biology')){science();return;}
 if(low.includes('history')){showHis();return;}
 var e=q.toLowerCase().replace(/sqrt\s*\(?\s*(\d+(\.\d+)?)\s*\)?/g,'Math.sqrt($1)').replace(/\^/g,'**').replace(/x/g,'*');
-try{
-if(/^[0-9+\-*/(). Mathsqrt**]+$/.test(e) && /[0-9]/.test(e)){
-var r=eval(e);
-if(r!==undefined && !isNaN(r)){document.getElementById('box').innerHTML="<b>Ans:</b> "+r+"<br><br>Math Heigala ✅"+pdfBtn();return;}
+try{if(/^[0-9+\-*/(). Mathsqrt**]+$/.test(e)){var r=eval(e);if(!isNaN(r)){document.getElementById('box').innerHTML="<b>Ans:</b> "+r+"<br><br>Math Heigala ✅"+pdfBtn();return;}}}catch(err){}
+document.getElementById('box').innerHTML="<b>Tume Pacharila:</b> "+q+"<br><br>History re Save Heigala ✅<br><a class='g' target='_blank' href='https://www.google.com/search?q="+encodeURIComponent(q)+"'>🔍 Google re Khojo</a>"+pdfBtn();
 }
-}catch(err){}
-document.getElementById('box').innerHTML="<b>Tume Pacharila:</b> "+q+"<br><br>Eta History re Save Heigala ✅<br><a class='g' target='_blank' href='https://www.google.com/search?q="+encodeURIComponent(q)+"'>🔍 Google re Khojo</a>"+pdfBtn();
-}
-function veda(){
-var h="<h3>📖 Bikrant Veda</h3>";
-VEDAS.forEach(function(v){h+="<b>"+v[0]+"</b><br>"+v[1]+"<br><br>";});
-h+="<a class='g' target='_blank' href='https://www.google.com/search?q=Veda+Odia'>🔍 Google re Veda Khojo</a>";
-document.getElementById('box').innerHTML=h+pdfBtn();
-}
-function science(){
-var h="<h3>🔬 Bikrant Science</h3>";
-SCI.forEach(function(v){h+="<b>"+v[0]+"</b><br>"+v[1]+"<br><br>";});
-h+="<a class='g' target='_blank' href='https://www.google.com/search?q=Science+Odia'>🔍 Google re Science Khojo</a>";
-document.getElementById('box').innerHTML=h+pdfBtn();
-}
+function veda(){var h="<h3>📖 Bikrant Veda</h3>";VEDAS.forEach(function(v){h+="<b>"+v[0]+"</b><br>"+v[1]+"<br><br>";});document.getElementById('box').innerHTML=h+pdfBtn();}
+function science(){var h="<h3>🔬 Bikrant Science</h3>";SCI.forEach(function(v){h+="<b>"+v[0]+"</b><br>"+v[1]+"<br><br>";});document.getElementById('box').innerHTML=h+pdfBtn();}
 </script></body></html>
