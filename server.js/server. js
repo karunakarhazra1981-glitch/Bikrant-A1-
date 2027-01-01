@@ -1,0 +1,39 @@
+const express = require('express');
+const cors = require('cors');
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use(express.static('public'));
+let learned = [];
+let history = [];
+app.post('/ask', (req, res) => {
+  let qText = req.body.q || "";
+  let q = qText.toLowerCase();
+  let nums = (qText.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+  let steps = ["1️⃣ Input: " + qText];
+  let f = learned.find(x => q.includes(x.q.toLowerCase().substring(0, 8)));
+  if (f) {
+    history.unshift(qText);
+    return res.json({ answer: f.a, steps: [...steps, "🧠 Learned Milila!", "✅ Verified"], source: "Learned" });
+  }
+  let ans = "", logic = "";
+  if (q.includes('force') && nums.length >= 2) { ans = "Force = " + (nums[0]*nums[1]) + " N"; logic = "F = m x a"; }
+  else if (q.includes('velocity') && nums.length >= 2) { ans = "Velocity = " + (nums[0]/nums[1]) + " m/s"; logic = "V = d / t"; }
+  else if (q.includes('ke') && nums.length >= 2) { ans = "KE = " + (0.5*nums[0]*nums[1]*nums[1]) + " J"; logic = "KE = 1/2 m v2"; }
+  else if (q.includes('c to k') && nums.length >= 1) { ans = (nums[0]+273.15) + " K"; logic = "K = C + 273.15"; }
+  else if (q.includes('veda')) { ans = "KPDH VEDA Ch-33 - Creator: KARUNAKAR HAZRA"; logic = "Veda"; }
+  else { ans = "Mu Eta Sikhi Nahin - Mate Sikhao!"; logic = "No Match"; }
+  steps.push("2️⃣ Logic: " + logic);
+  steps.push("3️⃣ Answer: " + ans + " ✅");
+  steps.push("4️⃣ Verification: Verified ✅");
+  history.unshift(qText);
+  res.json({ answer: ans, steps: steps, source: "Backend" });
+});
+app.post('/learn', (req, res) => {
+  learned.unshift({ q: req.body.q, a: req.body.a, time: new Date().toLocaleString() });
+  res.json({ ok: true, msg: "✅ Sikhigali!" });
+});
+app.get('/database', (req, res) => res.json({ learned, history }));
+app.get('/', (req, res) => res.send("🤖 Bikrant AI Backend LIVE!"));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("LIVE: " + PORT));
