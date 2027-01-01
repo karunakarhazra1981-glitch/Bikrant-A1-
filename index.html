@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bikrant AI</title>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bikrant AI - KPDH Scientific</title>
 <style>
 body{margin:0;font-family:Arial,sans-serif;background:#f0f4fa;text-align:center}
 header{background:#123d70;color:white;padding:25px}
@@ -7,33 +7,63 @@ main{background:white;margin:25px auto;padding:20px;max-width:600px;border-radiu
 select,textarea,button{width:90%;padding:12px;margin:10px;font-size:16px}
 textarea{height:120px}
 button{background:#1769aa;color:white;border:0;border-radius:7px}
-button.v{background:#f59e0b}button.s{background:#22c55e}button.h{background:#a855f7}button.p{background:#ef4444}
+button.v{background:#f59e0b}button.s{background:#22c55e}button.h{background:#a855f7}button.p{background:#ef4444}button.k{background:#0ea5e9}
 #output{padding:20px;background:#e8f2ff;margin:15px;min-height:40px;text-align:left;font-size:17px;line-height:1.6}
 footer{padding:20px}
 .his{background:#fff;padding:8px 10px;border-radius:8px;margin:5px 0}
 a.g{display:block;background:#22c55e;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;margin-top:10px;font-weight:bold}
+.kpdh{background:#fff7ed;border:1px solid #fdba74;padding:10px;border-radius:8px;margin-top:10px}
 </style></head>
 <body>
-<header><h1>🤖 Bikrant AI</h1><p>Math | Veda | Science | History | PDF - Ama Dream ❤️</p></header>
+<header><h1>🤖 Bikrant AI</h1><p>KPDH Scientific Library V1.0 🔬 | Math | Veda | Science | History | PDF</p></header>
 <main>
-<select id="cat"><option value="auto">Auto - Sabu</option><option value="math">Math</option><option value="veda">Veda</option><option value="science">Science</option></select>
-<textarea id="q" placeholder="Ethi Lekho... sqrt 16 / Veda / Science"></textarea>
+<select id="cat"><option value="auto">Auto - Sabu</option><option value="kpdh">🔬 KPDH Scientific</option><option value="math">Math</option><option value="veda">Veda</option><option value="science">Science</option></select>
+<textarea id="q" placeholder="Try Karo...&#10;velocity 100 10&#10;force 10 9.8&#10;ke 2 5&#10;c to k 25&#10;mean 10 12 11 13&#10;sqrt 16"></textarea>
 <button onclick="go()">Ask Karo</button>
+<button class="k" onclick="kpdhHelp()">🔬 KPDH Library</button>
 <button class="v" onclick="veda()">📖 Veda</button>
 <button class="s" onclick="science()">🔬 Science</button>
 <button class="h" onclick="showHis()">🕘 History</button>
 <button class="p" onclick="makePDF()">📄 PDF</button>
-<div id="output">Namaskar Bikrant! Nua Design re Swagat! 🙏</div>
+<div id="output">Namaskar! KPDH Scientific Library V1.0 Jodila! 🔥<br><br><b>Try Karo:</b> velocity 100 10</div>
 </main>
-<footer>Made with ❤️ by Bikrant | Bikrant is Dedicated to You</footer>
+<footer>Made with ❤️ by Bikrant | KPDH-SCI-001 | Bikrant is Dedicated to You</footer>
 <script>
 var VEDAS=[["Rig Veda","Sabuthu Puruna Veda. 1028 Sukta."],["Yajur Veda","Yajna bidhi Veda."],["Sama Veda","Gana ra Veda."],["Atharva Veda","Gharelau upachara Veda."]];
 var SCI=[["🧪 Physics","Bal = Bhaar x Twaran (F=ma)."],["⚗️ Chemistry","Pani = H2O. Periodic Table re 118 Tatwa."],["🧬 Biology","Manisa Sarira re 206 Hada."],["🌍 Pruthibi","Pruthibi Surya ku 365 Dina re Bulle."]];
+// KPDH Scientific Library V1.0 - JS
+function kpdhVelocity(d,t){if(t==0) return "Time 0 Heiparibani!"; return d/t}
+function kpdhAccel(f,i,t){if(t==0) return "Time 0 Heiparibani!"; return (f-i)/t}
+function kpdhForce(m,a){return m*a}
+function kpdhKE(m,v){return 0.5*m*v*v}
+function kpdhCtoK(c){return c+273.15}
+function kpdhMean(a){return a.reduce((x,y)=>x+y,0)/a.length}
+function kpdhUnc(a){if(a.length<2) return "2 ta Reading Darkar!";var m=kpdhMean(a);var vari=a.reduce((s,x)=>s+Math.pow(x-m,2),0)/(a.length-1);return Math.sqrt(vari)}
 function saveHis(q){var h=JSON.parse(localStorage.getItem('bikrant_his')||'[]');h.unshift(q+" - "+new Date().toLocaleString());if(h.length>20)h=h.slice(0,20);localStorage.setItem('bikrant_his',JSON.stringify(h));}
 function pdfBtn(){return "<br><button class='p' onclick='makePDF()'>📄 Eta ku PDF Karo</button>";}
-function makePDF(){var c=document.getElementById('output').innerHTML;var w=window.open('','','width=800,height=600');w.document.write('<html><body style="font-family:Arial;padding:30px"><h1>🤖 Bikrant AI - Report</h1><hr>'+c+'</body></html>');w.document.close();w.focus();setTimeout(function(){w.print();},500);}
-function showHis(){var h=JSON.parse(localStorage.getItem('bikrant_his')||'[]');if(h.length==0){document.getElementById('output').innerHTML="History Khali Achhi. Agya Kichhi Search Karo!";return;}var s="<h3>🕘 Tuma Search History</h3>";h.forEach(function(x){s+="<div class='his'>"+x+"</div>";});s+="<br><button onclick=\"localStorage.removeItem('bikrant_his');showHis()\">🗑️ Delete</button>";document.getElementById('output').innerHTML=s+pdfBtn();}
-function go(){var q=document.getElementById('q').value.trim();if(!q)return;saveHis(q);var cat=document.getElementById('cat').value;var low=q.toLowerCase();if(cat=='veda'||low.includes('veda')){veda();return;}if(cat=='science'||low.includes('science')||low.includes('physics')){science();return;}if(low.includes('history')){showHis();return;}var e=q.toLowerCase().replace(/sqrt\s*\(?\s*(\d+(\.\d+)?)\s*\)?/g,'Math.sqrt($1)').replace(/\^/g,'**').replace(/x/g,'*');try{if(/^[0-9+\-*/(). Mathsqrt**]+$/.test(e)){var r=eval(e);if(!isNaN(r)){document.getElementById('output').innerHTML="<b>Ans:</b> "+r+"<br><br>Math Heigala ✅"+pdfBtn();return;}}}catch(err){}document.getElementById('output').innerHTML="<b>Tume Pacharila:</b> "+q+"<br><br>History re Save Heigala ✅<br><a class='g' target='_blank' href='https://www.google.com/search?q="+encodeURIComponent(q)+"'>🔍 Google re Khojo</a>"+pdfBtn();}
+function makePDF(){var c=document.getElementById('output').innerHTML;var w=window.open('','','width=800,height=600');w.document.write('<html><body style="font-family:Arial;padding:30px"><h1>🤖 Bikrant AI - KPDH Report</h1><hr>'+c+'</body></html>');w.document.close();w.focus();setTimeout(function(){w.print();},500);}
+function showHis(){var h=JSON.parse(localStorage.getItem('bikrant_his')||'[]');if(h.length==0){document.getElementById('output').innerHTML="History Khali Achhi!";return;}var s="<h3>🕘 Tuma Search History</h3>";h.forEach(function(x){s+="<div class='his'>"+x+"</div>";});s+="<br><button onclick=\"localStorage.removeItem('bikrant_his');showHis()\">🗑️ Delete</button>";document.getElementById('output').innerHTML=s+pdfBtn();}
+function kpdhHelp(){document.getElementById('output').innerHTML="<h3>🔬 KPDH Scientific Library V1.0</h3><div class='kpdh'><b>Module:</b> KPDH-SCI-001<br><br><b>velocity 100 10</b> = Distance/Time<br><b>accel 20 0 5</b> = (Final-Initial)/Time<br><b>force 10 9.8</b> = Mass x Accel<br><b>ke 2 5</b> = 0.5 x Mass x V²<br><b>c to k 25</b> = Celsius to Kelvin<br><b>mean 10 12 11 13</b><br><b>uncertainty 10 12 11 13</b><br><br>Constants: Gravity 9.80665, Light 299792458, Planck 6.626e-34</div>"+pdfBtn();}
+function go(){
+var q=document.getElementById('q').value.trim();if(!q)return;saveHis(q);
+var low=q.toLowerCase();var cat=document.getElementById('cat').value;
+if(low.includes('veda')||cat=='veda'){veda();return;}
+if(low.includes('history')){showHis();return;}
+if(low.includes('kpdh')||cat=='kpdh'){kpdhHelp();return;}
+// KPDH Commands - Numbers Bahara
+var nums=(q.match(/-?\d+(\.\d+)?/g)||[]).map(Number);
+if(low.startsWith('velocity')&&nums.length>=2){document.getElementById('output').innerHTML="<b>Velocity:</b> "+kpdhVelocity(nums[0],nums[1])+" m/s<br><br>Formula: Distance / Time<br>KPDH-SCI-001 ✅"+pdfBtn();return;}
+if((low.startsWith('accel')||low.startsWith('acceleration'))&&nums.length>=3){document.getElementById('output').innerHTML="<b>Acceleration:</b> "+kpdhAccel(nums[0],nums[1],nums[2])+" m/s²<br><br>Formula: (Final-Initial)/Time ✅"+pdfBtn();return;}
+if(low.startsWith('force')&&nums.length>=2){document.getElementById('output').innerHTML="<b>Force:</b> "+kpdhForce(nums[0],nums[1])+" N<br><br>Formula: Mass x Accel ✅"+pdfBtn();return;}
+if((low.startsWith('ke')||low.includes('kinetic'))&&nums.length>=2){document.getElementById('output').innerHTML="<b>Kinetic Energy:</b> "+kpdhKE(nums[0],nums[1])+" J<br><br>Formula: 0.5 x Mass x V² ✅"+pdfBtn();return;}
+if((low.includes('c to k')||low.includes('celsius'))&&nums.length>=1){document.getElementById('output').innerHTML="<b>Kelvin:</b> "+kpdhCtoK(nums[0])+" K<br><br>Formula: C + 273.15 ✅"+pdfBtn();return;}
+if(low.startsWith('mean')&&nums.length>=1){document.getElementById('output').innerHTML="<b>Mean:</b> "+kpdhMean(nums)+" ✅"+pdfBtn();return;}
+if(low.startsWith('uncertainty')&&nums.length>=2){document.getElementById('output').innerHTML="<b>Uncertainty:</b> "+kpdhUnc(nums)+" ✅"+pdfBtn();return;}
+if(low.includes('science')||cat=='science'){science();return;}
+var e=low.replace(/sqrt\s*\(?\s*(\d+(\.\d+)?)\s*\)?/g,'Math.sqrt($1)').replace(/\^/g,'**').replace(/x/g,'*');
+try{if(/^[0-9+\-*/(). mathsqrt**]+$/.test(e)){var r=eval(e);if(!isNaN(r)){document.getElementById('output').innerHTML="<b>Ans:</b> "+r+" ✅"+pdfBtn();return;}}}catch(err){}
+document.getElementById('output').innerHTML="<b>Tume Pacharila:</b> "+q+"<br><br>History re Save Heigala ✅<br><a class='g' target='_blank' href='https://www.google.com/search?q="+encodeURIComponent(q)+"'>🔍 Google re Khojo</a>"+pdfBtn();
+}
 function veda(){var h="<h3>📖 Bikrant Veda</h3>";VEDAS.forEach(function(v){h+="<b>"+v[0]+"</b><br>"+v[1]+"<br><br>";});document.getElementById('output').innerHTML=h+pdfBtn();}
 function science(){var h="<h3>🔬 Bikrant Science</h3>";SCI.forEach(function(v){h+="<b>"+v[0]+"</b><br>"+v[1]+"<br><br>";});document.getElementById('output').innerHTML=h+pdfBtn();}
 </script></body></html>
