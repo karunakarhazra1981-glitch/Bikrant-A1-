@@ -2,7 +2,7 @@
 <div id="ai" class="box"><div id="chat">Namaskar! Kichhi puchha...</div><br><input id="q" placeholder="Kichhi puchha... sqrt 16, 45*56..."><br><button class="send" onclick="ask()">Send</button></div>
 <div id="veda" class="box" style="display:none"><input id="vq" placeholder="Khojo... Gita, Karma..."><button class="send" onclick="vsearch()">Search</button><br><br><select id="cat"><option>Veda</option><option>Upanishad</option><option>Gita</option><option>Bhagabata</option></select><input id="title" placeholder="Title"><textarea id="sans" placeholder="Sanskrit"></textarea><textarea id="odia" placeholder="Odia Meaning"></textarea><textarea id="eng" placeholder="English"></textarea><input id="link" placeholder="Google Link"><button class="send" onclick="vsave()">Save PENDING</button><div id="vlist"></div></div>
 <script>
-const KEY="PASTE_TUMA_AQ_KEY_ETHI";
+const KEY="AQ.Ab8RN6K_4nImXiNFSY9JjLdhZdj0sAnhYhW8KfIE573S7Sa1Rw";
 let brain=JSON.parse(localStorage.getItem("brain")||"{}"),wait=null;
 function tab(t){document.getElementById("ai").style.display=t=="ai"?"block":"none";document.getElementById("veda").style.display=t=="veda"?"block":"none";b1.className=t=="ai"?"on":"";b2.className=t=="veda"?"on":"";}
 function show(t,w){chat.innerHTML+="<p><b>"+w+":</b> "+t+"</p>";}
