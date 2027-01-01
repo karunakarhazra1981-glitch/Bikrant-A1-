@@ -23,9 +23,19 @@ let waitTeach = null;
 function show(t,who){ document.getElementById("box").innerHTML += "<p><b>"+who+":</b> "+t+"</p>"; }
 function bikrantMath(q){
   try{
-    if(!/^[0-9+\-*/().\s]+$/.test(q)) return null;
-    if(!/[+\-*/]/.test(q)) return null;
-    let r = Function('"use strict";return ('+q+')')();
+    let s = q.trim().toLowerCase();
+    if(s.includes("%")){
+      let m = s.match(/([\d.]+)\s*%\s*(?:of\s*)?([\d.]+)?/);
+      if(m){
+        if(m[2]) return String((parseFloat(m[1])/100)*parseFloat(m[2]));
+        return String(parseFloat(m[1])/100);
+      }
+    }
+    s = s.replace(/(\d+)\s*\^\s*(\d+)/g, "Math.pow($1,$2)");
+    s = s.replace(/(\d+)\s*power\s*(\d+)/g, "Math.pow($1,$2)");
+    if(!/^[0-9+\-*/().\sMathpow,]+$/.test(s)) return null;
+    if(!/[+\-*/^]/.test(q) && !q.includes("power")) return null;
+    let r = Function('"use strict";return ('+s+')')();
     if(typeof r !== 'number' || !isFinite(r)) return null;
     return String(Math.round(r*1000000)/1000000);
   }catch(e){ return null; }
