@@ -1,29 +1,11 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bikrant AI 1.1</title>
-<style>
-body{font-family:Arial;background:#111;color:#fff;text-align:center;padding:20px}
-input{width:80%;padding:12px;border-radius:10px;border:none}
-button{padding:12px 20px;border-radius:10px;background:#00ff88;border:none;font-weight:bold;margin-top:10px}
-#box{text-align:left;max-width:500px;margin:20px auto;background:#222;padding:15px;border-radius:12px}
-</style>
-</head>
-<body>
-<h2>🤖 Bikrant AI 1.1</h2>
-<div id="box">Namaskar! Kichhi puchha...</div>
-<input id="q" placeholder="Kichhi puchha...">
-<br><button onclick="ask()">Send</button>
-<script>
-const GEMINI_KEY = "PASTE_TUMA_AQ_KEY_ETHI";
-let brain = JSON.parse(localStorage.getItem("brain")||"{}");
-let waitTeach = null;
-function show(t,who){ document.getElementById("box").innerHTML += "<p><b>"+who+":</b> "+t+"</p>"; }
-function fmt(n){ if(Math.abs(n-Math.round(n))<0.000001) return String(Math.round(n)); return String(Math.round(n*1000000)/1000000); }
-function parsePoly(s){
-  s=s.replace(/\s/g,"").replace(/-/g,"+-");
-  let terms=s.split("+").filter(Boolean), poly={};
-  for(let t of terms){
-    let m=t.match(/^([+-]?[\d.]*)(x(?:\^(\d+))
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bikrant AI 1.1</title><style>body{font-family:Arial;background:#111;color:#fff;text-align:center;padding:20px}input{width:80%;padding:12px;border-radius:10px;border:none}button{padding:12px 20px;border-radius:10px;background:#00ff88;border:none;font-weight:bold;margin-top:10px}#box{text-align:left;max-width:500px;margin:20px auto;background:#222;padding:15px;border-radius:12px}</style></head><body><h2>🤖 Bikrant AI 1.1</h2><div id="box">Namaskar! Kichhi puchha...</div><input id="q" placeholder="Kichhi puchha..."><br><button onclick="ask()">Send</button><script>
+const GEMINI_KEY="PASTE_TUMA_AQ_KEY_ETHI";
+let brain=JSON.parse(localStorage.getItem("brain")||"{}"),waitTeach=null;
+function show(t,w){document.getElementById("box").innerHTML+="<p><b>"+w+":</b> "+t+"</p>";}
+function fmt(n){return Math.abs(n-Math.round(n))<1e-6?String(Math.round(n)):String(Math.round(n*1e6)/1e6);}
+function parsePoly(s){s=s.replace(/\s/g,"").replace(/-/g,"+-");let p={};for(let t of s.split("+").filter(Boolean)){let m=t.match(/^([+-]?[\d.]*)(x(?:\^(\d+))?)?$/);if(!m)return null;let c=m[1]===""||m[1]==="+"?1:(m[1]==="-"?-1:parseFloat(m[1]));let pw=m[2]?(m[3]?+m[3]:1):0;p[pw]=(p[pw]||0)+c;}return p;}
+function polyToStr(p){let a=[];Object.keys(p).sort((x,y)=>y-x).forEach(k=>{let c=p[k];if(Math.abs(c)<1e-6)return;let cs=Math.abs(c)===1&&k!=0?"":fmt(Math.abs(c));let t=k==0?fmt(Math.abs(c)):(k==1?cs+"x":cs+"x^"+k);a.push((c<0?"-":"+")+t);});if(!a.length)return"0";let s=a.join("");return s[0]==="+"?s.slice(1):s;}
+function bikrantMath(q){try{let s=q.trim().toLowerCase();let sm=s.match(/(?:sqrt|√)\s*\(?([\d.]+)\)?/);if(sm)return"√"+sm[1]+" = "+fmt(Math.sqrt(+sm[1]));if(s.startsWith("derivative")||s.startsWith("d/dx")){let e=s.replace(/^(derivative|d\/dx)\s*/,"");let p=parsePoly(e);if(!p)return null;let d={};for(let k in p)if(k>0)d[k-1]=p[k]*k;return"d/dx ("+e+") = "+polyToStr(d);}if(s.startsWith("integrate")||s.startsWith("integration")){let e=s.replace(/^(integrate|integration)\s*/,"");let p=parsePoly(e);if(!p)return null;let it={};for(let k in p){let n=+k+1;it[n]=p[k]/n;}return"∫ ("+e+") dx = "+polyToStr(it)+" + C";}if(s.includes("x")&&s.includes("=")){let pa=s.split("=");let l=parsePoly(pa[0]),r=+pa[1];if(!l||isNaN(r))return null;let a=l[1]||0,b=(l[0]||0)-r;if(!a)return null;return"x = "+fmt(-b/a);}if(s.includes("%")){let m=s.match(/([\d.]+)\s*%\s*(?:of\s*)?([\d.]+)?/);if(m){if(m[2])return String(m[1]/100*m[2]);return String(m[1]/100);}}s=s.replace(/(\d+)\s*\^\s*(\d+)/g,"Math.pow($1,$2)");if(!/^[0-9+\-*/().\sMathpow,]+$/.test(s))return null;if(!/[+\-*/^]/.test(q))return null;let r=Function('"use strict";return ('+s+')')();if(typeof r!=='number'||!isFinite(r))return null;return String(Math.round(r*1e6)/1e6);}catch(e){return null;}}
+async function askGemini(q){try{let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},body:JSON.stringify({contents:[{parts:[{text:"Tume Bikrant AI, Odia+Hindi mix re short simple answer dio. Question: "+q}]}]})});let d=await r.json();if(d.error)return"API ERROR: "+d.error.message;return d.candidates[0].content.parts[0].text;}catch(e){return"ERROR: "+e.message;}}
+async function ask(){let q=document.getElementById("q").value.trim();if(!q)return;show(q,"Tume");document.getElementById("q").value="";if(waitTeach){brain[waitTeach]=q;localStorage.setItem("brain",JSON.stringify(brain));show("Sikhigali!","AI");waitTeach=null;return;}let low=q.toLowerCase();for(let k in brain){if(low.includes(k.toLowerCase())){show(brain[k],"AI");return;}}let m=bikrantMath(q);if(m!==null){show(m,"AI");return;}show("Gemini Sochuchhi...","AI");let ans=await askGemini(q);if(ans&&!ans.includes("API ERROR")&&!ans.includes("ERROR:")){show(ans,"AI");}else{show(ans||"Eta Janini. Sikhao!","AI");waitTeach=q;}}
+</script></body></html>
