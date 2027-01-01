@@ -20,14 +20,17 @@ var q=document.getElementById('q').value.trim();
 if(!q) return;
 var low=q.toLowerCase();
 if(low.includes('veda')||low.includes('ved')){veda();return;}
+// FIX: sqrt 16 -> sqrt(16)
+var e=q.toLowerCase().replace(/sqrt\s*\(?\s*(\d+(\.\d+)?)\s*\)?/g,'Math.sqrt($1)').replace(/\^/g,'**').replace(/x/g,'*');
 try{
-var e=q.replace(/sqrt/g,'Math.sqrt').replace(/\^/g,'**').replace(/x/g,'*');
-if(/^[0-9+\-*/(). Mathsqrt**]+$/.test(e)){
+if(/^[0-9+\-*/(). Mathsqrt**]+$/.test(e) && /[0-9]/.test(e)){
 var r=eval(e);
+if(r!==undefined && !isNaN(r)){
 document.getElementById('box').innerHTML="<b>Ans:</b> "+r+"<br><br>Math Heigala ✅";
 return;
 }
-}catch(e){}
+}
+}catch(err){}
 document.getElementById('box').innerHTML="<b>Tume Pacharila:</b> "+q+"<br><br>Mu Eta Offline Janini.<br><a class='g' target='_blank' href='https://www.google.com/search?q="+encodeURIComponent(q)+"'>🔍 Google re Khojo</a>";
 }
 function veda(){
