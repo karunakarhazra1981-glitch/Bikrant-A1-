@@ -21,48 +21,9 @@ const GEMINI_KEY = "PASTE_TUMA_AQ_KEY_ETHI";
 let brain = JSON.parse(localStorage.getItem("brain")||"{}");
 let waitTeach = null;
 function show(t,who){ document.getElementById("box").innerHTML += "<p><b>"+who+":</b> "+t+"</p>"; }
-function bikrantMath(q){
-  try{
-    let s = q.trim().toLowerCase();
-    if(s.includes("%")){
-      let m = s.match(/([\d.]+)\s*%\s*(?:of\s*)?([\d.]+)?/);
-      if(m){
-        if(m[2]) return String((parseFloat(m[1])/100)*parseFloat(m[2]));
-        return String(parseFloat(m[1])/100);
-      }
-    }
-    s = s.replace(/(\d+)\s*\^\s*(\d+)/g, "Math.pow($1,$2)");
-    s = s.replace(/(\d+)\s*power\s*(\d+)/g, "Math.pow($1,$2)");
-    if(!/^[0-9+\-*/().\sMathpow,]+$/.test(s)) return null;
-    if(!/[+\-*/^]/.test(q) && !q.includes("power")) return null;
-    let r = Function('"use strict";return ('+s+')')();
-    if(typeof r !== 'number' || !isFinite(r)) return null;
-    return String(Math.round(r*1000000)/1000000);
-  }catch(e){ return null; }
-}
-async function askGemini(q){
-  try{
-    let r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},body:JSON.stringify({contents:[{parts:[{text:"Tume Bikrant AI, Odia+Hindi mix re short simple answer dio. Question: "+q}]}]})});
-    let d = await r.json();
-    if(d.error) return "API ERROR: "+d.error.message;
-    return d.candidates[0].content.parts[0].text;
-  }catch(e){ return "ERROR: "+e.message; }
-}
-async function ask(){
-  let q = document.getElementById("q").value.trim();
-  if(!q) return;
-  show(q,"Tume");
-  document.getElementById("q").value="";
-  if(waitTeach){ brain[waitTeach]=q; localStorage.setItem("brain",JSON.stringify(brain)); show("Sikhigali!","AI"); waitTeach=null; return; }
-  let low=q.toLowerCase();
-  for(let k in brain){ if(low.includes(k.toLowerCase())){ show(brain[k],"AI"); return; } }
-  let mathAns = bikrantMath(q);
-  if(mathAns !== null){ show(mathAns,"AI"); return; }
-  show("Gemini Sochuchhi...","AI");
-  let ans = await askGemini(q);
-  if(ans && !ans.includes("API ERROR") && !ans.includes("ERROR:")){ show(ans,"AI"); }
-  else{ show(ans || "Eta Janini. Sikhao!","AI"); waitTeach=q; }
-}
-</script>
-</body>
-</html>
+function fmt(n){ if(Math.abs(n-Math.round(n))<0.000001) return String(Math.round(n)); return String(Math.round(n*1000000)/1000000); }
+function parsePoly(s){
+  s=s.replace(/\s/g,"").replace(/-/g,"+-");
+  let terms=s.split("+").filter(Boolean), poly={};
+  for(let t of terms){
+    let m=t.match(/^([+-]?[\d.]*)(x(?:\^(\d+))
