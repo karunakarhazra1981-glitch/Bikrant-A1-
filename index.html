@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bikrant AI - Screenshot Learn V7</title>
+<title>Bikrant AI - ALL IN ONE V9</title>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
 body{background:#0b1220;color:#fff;font-family:Arial;padding:12px}
@@ -13,6 +13,7 @@ textarea,input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;
 button{width:100%;padding:13px;border:0;border-radius:10px;background:#22c55e;color:#000;font-weight:bold;font-size:16px;margin-top:10px}
 button.blue{background:#3b82f6;color:#fff}button.purple{background:#a855f7;color:#fff}button.orange{background:#f59e0b}
 #answer{background:#0b1220;border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap}
+#drawing{background:#fff;border-radius:12px;padding:10px;margin-top:10px;text-align:center}
 .small{color:#9ca3af;font-size:13px;text-align:center}
 img{width:100%;border-radius:10px;margin-top:10px}
 .chip{display:inline-block;background:#1e293b;padding:6px 10px;border-radius:20px;font-size:12px;margin:3px}
@@ -20,75 +21,73 @@ img{width:100%;border-radius:10px;margin-top:10px}
 </head>
 <body>
 <h1>🤖 Bikrant <span>AI</span></h1>
-<p class="small">KPDH BIKRANT AI | Screenshot Learn V7 | Math Engine</p>
-<p style="text-align:center"><span class="chip">📸 Screenshot Learn</span><span class="chip">📐 Math Engine</span><span class="chip">🧠 Auto Learn</span></p>
+<p class="small">KPDH BIKRANT AI | ALL IN ONE V9</p>
+<p style="text-align:center"><span class="chip">📐 Math</span><span class="chip">⚡ Physics</span><span class="chip">📐 Construction</span><span class="chip">📸 Screenshot</span><span class="chip">🕉️ Veda</span></p>
 
 <div class="card">
-<h3>📸 Screenshot ru Sikhao - NEW!</h3>
-<p class="small">Screenshot Upload Kara - Bikrant Text Padhhiba au Sikhhiba!</p>
+<h3>💬 Sabu Prasna - Eka Jaga re Lekho</h3>
+<textarea id="q" rows="2" placeholder="Lekho... 2x+56=67 / X^2=4 / X^4=16 / 2x+4y+5=46 / solve 2x+3y=12, x+y=5 / bisect angle / force 10 20 / Rigveda kana"></textarea>
+<button onclick="go()">✨ Integrated Ask Karo</button>
+<button class="blue" onclick="googleSearch()">🔍 Google Re Khojo</button>
+<div id="answer">Uttara ethire asiba...</div>
+<div id="drawing"></div>
+</div>
+
+<div class="card">
+<h3>📸 Screenshot ru Sikhao</h3>
 <input type="file" id="shot" accept="image/*" onchange="readShot(event)">
 <img id="preview" style="display:none">
 <div id="ocrText" style="background:#0b1220;padding:10px;border-radius:10px;margin-top:10px;white-space:pre-wrap">Screenshot ra text ethire asiba...</div>
-<button class="purple" onclick="learnFromShot()">🧠 E Text ku Bikrant ku Sikhao</button>
+<button class="purple" onclick="learnFromShot()">🧠 E Text ku Sikhao</button>
 </div>
 
 <div class="card">
-<h3>💬 Math Prasna Lekho</h3>
-<textarea id="q" rows="2" placeholder="Lekho... 2x+56=67 / solve 2x+3y=12, x+y=5 / sin 30 / area circle 7"></textarea>
-<button onclick="go()">✨ Math Solve Karo</button>
-<button class="blue" onclick="googleSearch()">🔍 Google Re Khojo</button>
-<div id="answer">Uttara ethire asiba...</div>
-</div>
-
-<div class="card">
-<h3>📐 Quick Test</h3>
+<h3>📐 MATH ENGINE - Quick</h3>
 <button class="purple" onclick="quick('2x+56=67')">2x+56=67</button>
-<button class="purple" onclick="quick('solve 2x+3y=12, x+y=5')">2x+3y=12, x+y=5</button>
+<button class="purple" onclick="quick('X^2=4')">X²=4</button>
+<button class="purple" onclick="quick('X^4=16')">X⁴=16</button>
+<button class="purple" onclick="quick('2x+4y+5=46')">2x+4y+5=46</button>
+<button class="purple" onclick="quick('solve 2x+3y=12, x+y=5')">Solve 2 Eq</button>
+<button class="purple" onclick="quick('(a+b)^2')">(a+b)²</button>
+<button class="purple" onclick="quick('derivative x^3')">Derivative x³</button>
+<button class="purple" onclick="quick('integration x^2')">Integration x²</button>
 <button class="purple" onclick="quick('sin 30')">sin 30</button>
 <button class="purple" onclick="quick('area circle 7')">Area Circle 7</button>
-<button class="purple" onclick="quick('(a+b)^2')">(a+b)²</button>
+<button class="purple" onclick="quick('volume cylinder 7 10')">Volume Cylinder</button>
+<button class="purple" onclick="quick('ap 2 5 10')">AP 2,5,10</button>
+</div>
+
+<div class="card">
+<h3>⚡ PHYSICS ENGINE - Quick</h3>
+<button class="blue" onclick="quick('force 10 20')">Force 10x20</button>
+<button class="blue" onclick="quick('motion 0 10 5')">Motion 0,10,5</button>
+<button class="blue" onclick="quick('ke 5 20')">KE 5,20</button>
+<button class="blue" onclick="quick('pe 5 10')">PE 5,10</button>
+<button class="blue" onclick="quick('ohm 12 4')">Ohm 12,4</button>
+<button class="blue" onclick="quick('pressure 100 10')">Pressure</button>
+<button class="blue" onclick="quick('density 50 10')">Density</button>
+</div>
+
+<div class="card">
+<h3>📐 CONSTRUCTION + VEDA</h3>
+<button class="purple" onclick="quick('bisect angle')">Bisect Angle + Chitra</button>
+<button class="purple" onclick="quick('perpendicular bisector')">Perpendicular Bisector + Chitra</button>
+<button class="purple" onclick="quick('60 degree')">60° Construction</button>
+<button class="purple" onclick="quick('equilateral triangle')">Equilateral Triangle</button>
+<button class="purple" onclick="quick('Rigveda kana')">Rigveda Kana?</button>
+<button class="purple" onclick="quick('Samaveda kana')">Samaveda Kana?</button>
 </div>
 
 <div class="card">
 <h3>🧠 Manual Sikhao</h3>
 <input id="tq" placeholder="Prasna"><input id="ta" placeholder="Uttara" style="margin-top:8px"><button class="blue" onclick="saveTeach()">💾 Sikhao</button>
 </div>
-<p class="small">© Karunakar Hazra | KPDH Research | Screenshot Learn V7</p>
+<p class="small">© Karunakar Hazra | KPDH Research | ALL IN ONE V9</p>
 
 <script>
 let learned = JSON.parse(localStorage.getItem('bikrant_learned')||'[]');
 let lastOCR = "";
-
-// ===== SCREENSHOT LEARN ENGINE =====
-async function readShot(event){
-  let file = event.target.files[0];
-  if(!file) return;
-  let img = document.getElementById('preview');
-  img.src = URL.createObjectURL(file);
-  img.style.display='block';
-  document.getElementById('ocrText').innerHTML = "⏳ Screenshot Padhuchi... 10 Sec Raha...";
-  try{
-    const { data: { text } } = await Tesseract.recognize(file, 'eng');
-    lastOCR = text.trim();
-    document.getElementById('ocrText').innerHTML = "📸 Screenshot ru Milila:\n" + lastOCR + "\n\n✅ Ebe 'Sikhao' Button Daba!";
-    document.getElementById('q').value = lastOCR.split('\n')[0];
-  }catch(e){
-    document.getElementById('ocrText').innerHTML = "❌ Padhhiba Heini. Screenshot Spasta Thiba Darkar. Manual re Tale Lekho.";
-  }
-}
-function learnFromShot(){
-  if(!lastOCR) return alert('Prathame Screenshot Upload Kara!');
-  // Auto split: first line = Question, rest = Answer
-  let lines = lastOCR.split('\n').filter(x=>x.trim());
-  let qq = lines[0] || lastOCR;
-  let aa = lines.slice(1).join(' ') || lastOCR;
-  learned.push({q:qq, a:aa});
-  localStorage.setItem('bikrant_learned', JSON.stringify(learned));
-  alert('✅ Sikhigala! Ebe "' + qq + '" Pacharle Bikrant Kahiba!');
-  document.getElementById('answer').innerHTML = `🧠 Reasoning: SCREENSHOT LEARN\nScreenshot ru Sikhila:\nPrasna: ${qq}\n✅ Final Output: ${aa}`;
-}
-
-// ===== MATH ENGINE (Same as V6) =====
+const G=9.80665, PI=Math.PI;
 function derivativePoly(expr){
   expr=expr.replace(/\s/g,'').replace(/-/g,'+-');
   let terms=expr.split('+').filter(Boolean);let out=[];
@@ -101,70 +100,176 @@ function integrationPoly(expr){
   for(let t of terms){if(t.includes('x')){let m=t.match(/^(-?\d*\.?\d*)x(?:\^(\d+))?$/);if(!m) continue;let coeff=m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:parseFloat(m[1]);let pow=m[2]?parseInt(m[2]):1;let np=pow+1, nc=coeff/np;let cs=(nc===1?'':nc===-1?'-':(Number.isInteger(nc)?nc:nc.toFixed(2)));if(np===1) out.push(cs+'x');else out.push(cs+'x^'+np);}else if(!isNaN(parseFloat(t))){out.push(t+'x');}}
   return out.length?out.join(' + ').replace(/\+ -/g,'- ')+' + C':'C';
 }
+async function readShot(event){
+  let file=event.target.files[0];if(!file) return;
+  let img=document.getElementById('preview');img.src=URL.createObjectURL(file);img.style.display='block';
+  document.getElementById('ocrText').innerHTML="⏳ Screenshot Padhuchi... 10 Sec Raha...";
+  try{const {data:{text}}=await Tesseract.recognize(file,'eng');lastOCR=text.trim();document.getElementById('ocrText').innerHTML="📸 Screenshot ru Milila:\n"+lastOCR+"\n\n✅ Ebe Sikhao Daba!";document.getElementById('q').value=lastOCR.split('\n')[0];}
+  catch(e){document.getElementById('ocrText').innerHTML="❌ Padhhiba Heini. Spasta Screenshot Deo.";}
+}
+function learnFromShot(){
+  if(!lastOCR) return alert('Prathame Screenshot Upload Kara!');
+  let lines=lastOCR.split('\n').filter(x=>x.trim());let qq=lines[0]||lastOCR;let aa=lines.slice(1).join(' ')||lastOCR;
+  learned.push({q:qq,a:aa});localStorage.setItem('bikrant_learned',JSON.stringify(learned));alert('✅ Sikhigala!');
+}
+const DB={
+veda:{name:"🕉️ Veda",items:[
+["Veda kete","Veda 4 ta - Rigveda, Samaveda, Yajurveda, Atharvaveda"],
+["Rigveda kana","Praise Knowledge - Debata manka prashansa, 1028 Sukta, 10 Mandala"],
+["Samaveda kana","Song Knowledge - Nrutya au Gita ra mula, 1549 Mantra"],
+["Yajurveda kana","Prose Mantras - Puja au Rituals ra Veda"],
+["Atharvaveda kana","Everyday Life - Roga rokiba, Healthy habits ra Veda"],
+["Veda kebe lekha gala","3000 B.C.E, Sanskrit bhasare"],["Om","A+U+M"],
+["Gayatri mantra","Om Bhur Bhuvah Swah - Rigveda ru"],["Gita adhyaya","18 Adhyaya, 700 Sloka"],
+["Brahma","Srusti karta"],["Vishnu","Palana karta"],["Mahesh","Sanhara karta"],
+["Saraswati","Bidya ra Devi"],["Lakshmi","Dhana ra Devi"],["Durga","Sakti ra Devi"],
+["Ganesh","Bidya au Bighna nasa"],["Hanuman","Bala au Bhakti"],["Shiva","Mahadev"],
+["Krishna","Vishnu nka 8ma Avatar"],["Rama","Vishnu nka 7ma Avatar"],["Yoga","Man au Sarira ra milana"],["Ayurveda","Jibana ra bigyana"]
+]},
+odia:{name:"📖 Odia",items:[["Odia bhasa","Odisha ra Matrubhasa"],["Utkal dibasa","1 April 1936"],["Fakir Mohan","Upanyasa ra Janaka"],["Gopabandhu","Utkalmani"],["Konark","Surya Mandira"],["Puri Jagannath","Char Dham"],["Chilika","Sabuthu bada hrad"],["Mahanadi","Sabuthu bada nadi"],["Bhubaneswar","Odisha Capital"],["Ratha Yatra","Puri - Asadha"],["Rasagola","Odisha ra - GI Tag"],["Odissi","Shastriya Nrutya"]]},
+history:{name:"🏛️ History",items:[["Bharat swadhin","15 Aug 1947"],["Gandhi janma","2 Oct 1869"],["Subhas Bose","Netaji"],["Bhagat Singh","23 March 1931 Sahid"],["Ashoka","Maurya Raja"],["Buddha","Gautam Buddha - 563 BC"],["Taj Mahal","Shah Jahan - Agra"]]},
+english:{name:"🔤 English",items:[["Noun","Naam - Ram, Book"],["Verb","Kama - Go, Eat"],["Cat","Bilei"],["Dog","Kukura"],["Book artha","Bahi"],["Water artha","Pani"]]}
+};
 function quick(t){document.getElementById('q').value=t;go();}
 function go(){
 let qRaw=document.getElementById('q').value.trim();if(!qRaw) return;
 let q=qRaw.toLowerCase().trim();
 let nums=q.match(/-?\d+\.?\d*/g)||[];let n=nums.map(Number);
-let out=document.getElementById('answer');
+let out=document.getElementById('answer');let draw=document.getElementById('drawing');draw.innerHTML='';
 let R=(title,formula,final)=>{out.innerHTML=`${title}\nFormula: ${formula}\n✅ Final Output: ${final}`;return true;};
-// Learned from Screenshot FIRST
-let lf=learned.find(k=>q.includes(k.q.toLowerCase().substring(0,10)) || k.q.toLowerCase().includes(q.substring(0,10)));
-if(lf){out.innerHTML=`🧠 Reasoning: SCREENSHOT LEARNED\nScreenshot ru Sikhithila\n✅ Final Output: ${lf.a}`;return;}
-// Multi Linear 1 Var
-if(q.includes('=') && q.includes('x') && !q.includes('y') && !q.includes('solve')){
+// Screenshot Learned First
+let lf=learned.find(k=>q.includes(k.q.toLowerCase().substring(0,10)));
+if(lf){out.innerHTML=`🧠 Reasoning: SCREENSHOT LEARNED\n✅ Final Output: ${lf.a}`;return;}
+// ===== CONSTRUCTION =====
+if(q.includes('bisect')&&q.includes('angle')){out.innerHTML=`📐 CONSTRUCTION - ANGLE BISECTOR\n✅ Steps:\n1. O re Compass Rakho, Arc Tano - P, Q Chinha\n2. P ru Arc, Q ru Arc - D re Katile\n3. O ru D ku Rekha Tano\n✅ Final: ∠AOD = ∠DOC = Kona/2`;draw.innerHTML=`<svg width="300" height="200" viewBox="0 0 300 200"><line x1="40" y1="160" x2="260" y2="160" stroke="black" stroke-width="2"/><line x1="40" y1="160" x2="200" y2="40" stroke="black" stroke-width="2"/><line x1="40" y1="160" x2="200" y2="110" stroke="green" stroke-width="3"/><circle cx="40" cy="160" r="4" fill="black"/><text x="30" y="180" font-size="14">O</text><text x="260" y="175" font-size="14">B</text><text x="200" y="30" font-size="14">A</text><text x="205" y="115" font-size="14">D</text></svg><p style="color:black">🟢 Sabuja = Bisector</p>`;return;}
+if(q.includes('perpendicular bisector')){out.innerHTML=`📐 CONSTRUCTION - PERPENDICULAR BISECTOR\n✅ Steps:\n1. AB Rekha Tano\n2. A ru Bada Arc, B ru Saman Arc - P, Q re Katile\n3. P ru Q ku Rekha Tano\n✅ Final: AM=MB, 90°`;draw.innerHTML=`<svg width="300" height="200" viewBox="0 0 300 200"><line x1="40" y1="100" x2="260" y2="100" stroke="black" stroke-width="2"/><line x1="150" y1="20" x2="150" y2="180" stroke="green" stroke-width="3"/><circle cx="40" cy="100" r="4" fill="black"/><circle cx="260" cy="100" r="4" fill="black"/><text x="30" y="120" font-size="14">A</text><text x="260" y="120" font-size="14">B</text><text x="155" y="120" font-size="14">M</text></svg>`;return;}
+if(q.includes('60 degree')||q==='60 degree'){out.innerHTML=`📐 CONSTRUCTION - 60°\n✅ Steps: OA Tano, O ru Arc, B ru Saman Arc - C, O ru C ku Rekha\n✅ Final: ∠AOC = 60°`;draw.innerHTML=`<svg width="300" height="200" viewBox="0 0 300 200"><line x1="40" y1="160" x2="260" y2="160" stroke="black" stroke-width="2"/><line x1="40" y1="160" x2="145" y2="70" stroke="black" stroke-width="2"/><text x="30" y="180" font-size="14">O</text><text x="260" y="175" font-size="14">A</text><text x="80" y="150" font-size="13" fill="red">60°</text></svg>`;return;}
+if(q.includes('equilateral')){out.innerHTML=`🔺 CONSTRUCTION - EQUILATERAL TRIANGLE\n✅ Steps: BC=6cm, B ru Arc, C ru Arc - A re Katila, AB+AC Jog\n✅ Final: AB=BC=CA=6cm, Sabu Kona 60°`;draw.innerHTML=`<svg width="300" height="220" viewBox="0 0 300 220"><polygon points="150,30 40,180 260,180" fill="none" stroke="black" stroke-width="2"/><text x="145" y="20" font-size="14">A</text><text x="20" y="200" font-size="14">B</text><text x="260" y="200" font-size="14">C</text><text x="130" y="200" font-size="12">6 cm</text></svg>`;return;}
+// ===== HIGHER POWER X^n = c =====
+if(q.includes('=')&&q.includes('x')&&q.includes('^')){
   let qq=q.replace(/\s/g,'');
-  let m1=qq.match(/^(-?\d*\.?\d*)x([\+\-]\d+\.?\d*)=(-?\d+\.?\d*)$/);
-  if(m1){let a=m1[1]===''||m1[1]==='+'?1:m1[1]==='-'?-1:parseFloat(m1[1]);let b=parseFloat(m1[2]);let c=parseFloat(m1[3]);let x=(c-b)/a;return R('📐 MATH ENGINE - LINEAR',`${a}x + ${b} = ${c}`,`x = ${x}`);}
-  let m2=qq.match(/^(-?\d*\.?\d*)x=(-?\d+\.?\d*)$/);
-  if(m2){let a=m2[1]===''||m2[1]==='+'?1:m2[1]==='-'?-1:parseFloat(m2[1]);let c=parseFloat(m2[2]);return R('📐 MATH ENGINE - LINEAR',`${a}x = ${c}`,`x = ${c/a}`);}
+  let mn=qq.match(/^x\^(\d+)=(-?\d+\.?\d*)$/);
+  if(mn){let pw=parseInt(mn[1]),c=parseFloat(mn[2]),r=Math.pow(Math.abs(c),1/pw);if(Math.abs(r-Math.round(r))<0.001) r=Math.round(r);else r=r.toFixed(3);if(pw%2===0) return R('📐 MATH ENGINE - HIGHER POWER',`x^${pw}=${c} -> x=±${c}^(1/${pw})`,`x=${r}, x=-${r}`);else return R('📐 MATH ENGINE - HIGHER POWER',`x^${pw}=${c}`,`x=${r}`);}
+  let mn2=qq.match(/^(-?\d*\.?\d*)x\^(\d+)=(-?\d+\.?\d*)$/);
+  if(mn2){let a=mn2[1]===''||mn2[1]==='+'?1:mn2[1]==='-'?-1:parseFloat(mn2[1]);let pw=parseInt(mn2[2]),c=parseFloat(mn2[3]),val=c/a,r=Math.pow(Math.abs(val),1/pw);if(Math.abs(r-Math.round(r))<0.001) r=Math.round(r);else r=r.toFixed(3);if(pw%2===0) return R('📐 MATH ENGINE - HIGHER POWER',`${a}x^${pw}=${c} -> x^${pw}=${val}`,`x=${r}, x=-${r}`);else return R('📐 MATH ENGINE - HIGHER POWER',`${a}x^${pw}=${c}`,`x=${r}`);}
+  // X^2 + bx = c
+  let m1x=qq.match(/^x\^2([\+\-]\d*\.?\d*)x=(-?\d+\.?\d*)$/);
+  if(m1x){let b=m1x[1]==='+'?1:m1x[1]==='-'?-1:parseFloat(m1x[1]);let c=parseFloat(m1x[2]);let D=b*b+4*c;let r1=(-b+Math.sqrt(D))/2,r2=(-b-Math.sqrt(D))/2;return R('📐 MATH ENGINE - QUADRATIC',`x²+${b}x=${c}, D=${D}`,`x=${r1.toFixed(2)}, x=${r2.toFixed(2)}`);}
+  let m3x=qq.match(/^x\^2([\+\-]\d*\.?\d*)x([\+\-]\d+\.?\d*)=0$/);
+  if(m3x){let b=m3x[1]==='+'?1:m3x[1]==='-'?-1:parseFloat(m3x[1]);let c=parseFloat(m3x[2]);let D=b*b-4*c;let r1=(-b+Math.sqrt(D))/2,r2=(-b-Math.sqrt(D))/2;return R('📐 MATH ENGINE - QUADRATIC',`x²+${b}x+${c}=0, D=${D}`,`x=${r1.toFixed(2)}, x=${r2.toFixed(2)}`);}
 }
-// Multi Linear 2 Var
-if(q.startsWith('solve') && q.includes('x') && q.includes('y')){
+// ===== 1 EQUATION 2 UNKNOWN =====
+if(q.includes('=')&&q.includes('x')&&q.includes('y')&&!q.includes(',')){
+  let qq=q.replace(/\s/g,'');
+  let m=qq.match(/^(-?\d*\.?\d*)x([\+\-]\d*\.?\d*)y([\+\-]\d+\.?\d*)=(-?\d+\.?\d*)$/);
+  if(m){let a=m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:parseFloat(m[1]);let b=m[2]==='+'?1:m[2]==='-'?-1:parseFloat(m[2]);let c=parseFloat(m[3]);let d=parseFloat(m[4]);let rhs=d-c;let yVal=rhs/b,xCoeff=(-a/b);return R('📐 MATH ENGINE - 1 EQ 2 UNKNOWN',`${a}x+${b}y+${c}=${d} -> ${b}y=${rhs}-${a}x`, `y = ${yVal} ${xCoeff>=0?'+':''} ${xCoeff}x | x=1 hele y=${(yVal+xCoeff).toFixed(2)}`);}
+  let m2=qq.match(/^(-?\d*\.?\d*)x([\+\-]\d*\.?\d*)y=(-?\d+\.?\d*)$/);
+  if(m2){let a=m2[1]===''||m2[1]==='+'?1:m2[1]==='-'?-1:parseFloat(m2[1]);let b=m2[2]==='+'?1:m2[2]==='-'?-1:parseFloat(m2[2]);let d=parseFloat(m2[3]);return R('📐 MATH ENGINE - 1 EQ 2 UNKNOWN',`${a}x+${b}y=${d}`,`y=${d/b} ${(-a/b)>=0?'+':''} ${(-a/b)}x`);}
+}
+// ===== MULTI LINEAR 2 VAR =====
+if(q.startsWith('solve')&&q.includes('x')&&q.includes('y')){
   let parts=q.replace('solve','').split(',');
   if(parts.length>=2){
     let parseEq=(s)=>{s=s.replace(/\s/g,'');let mm=s.match(/^(-?\d*\.?\d*)x([\+\-]\d*\.?\d*)y=(-?\d+\.?\d*)$/);if(mm){let a=mm[1]===''||mm[1]==='+'?1:mm[1]==='-'?-1:parseFloat(mm[1]);let b=mm[2]==='+'?1:mm[2]==='-'?-1:parseFloat(mm[2]);return [a,b,parseFloat(mm[3])];}return null;};
-    let e1=parseEq(parts[0]), e2=parseEq(parts[1]);
-    if(e1&&e2){let [a,b,c]=e1,[d,e,f]=e2;let det=a*e-b*d;if(det!==0){let x=(c*e-b*f)/det, y=(a*f-c*d)/det;return R('📐 MATH ENGINE - MULTI LINEAR',`${a}x+${b}y=${c}, ${d}x+${e}y=${f}, Det=${det}`,`x = ${x.toFixed(2)}, y = ${y.toFixed(2)}`);}}
+    let e1=parseEq(parts[0]),e2=parseEq(parts[1]);
+    if(e1&&e2){let [a,b,c]=e1,[d,e,f]=e2;let det=a*e-b*d;if(det!==0){let x=(c*e-b*f)/det,y=(a*f-c*d)/det;return R('📐 MATH ENGINE - MULTI LINEAR',`${a}x+${b}y=${c}, ${d}x+${e}y=${f}, Det=${det}`,`x=${x.toFixed(2)}, y=${y.toFixed(2)}`);}else return R('📐 MATH ENGINE - MULTI LINEAR','Det=0','No Unique Solution');}
   }
 }
-// Quadratic
-if(q.startsWith('quadratic') && n.length>=3){let [a,b,c]=n;let D=b*b-4*a*c;if(D<0) return R('📐 MATH ENGINE - QUADRATIC',`D=${D}`,'No Real Roots');let r1=(-b+Math.sqrt(D))/(2*a), r2=(-b-Math.sqrt(D))/(2*a);return R('📐 MATH ENGINE - QUADRATIC',`D=${D}`,`x1=${r1.toFixed(2)}, x2=${r2.toFixed(2)}`);}
-// Algebra
+// ===== LINEAR 1 VAR =====
+if(q.includes('=')&&q.includes('x')&&!q.includes('y')){
+  let qq=q.replace(/\s/g,'');
+  let m1=qq.match(/^(-?\d*\.?\d*)x([\+\-]\d+\.?\d*)=(-?\d+\.?\d*)$/);
+  if(m1){let a=m1[1]===''||m1[1]==='+'?1:m1[1]==='-'?-1:parseFloat(m1[1]);let b=parseFloat(m1[2]);let c=parseFloat(m1[3]);return R('📐 MATH ENGINE - LINEAR',`${a}x+${b}=${c} -> ${a}x=${c-b}`,`x=${(c-b)/a}`);}
+  let m2=qq.match(/^(-?\d*\.?\d*)x=(-?\d+\.?\d*)$/);
+  if(m2){let a=m2[1]===''||m2[1]==='+'?1:m2[1]==='-'?-1:parseFloat(m2[1]);let c=parseFloat(m2[2]);return R('📐 MATH ENGINE - LINEAR',`${a}x=${c}`,`x=${c/a}`);}
+}
+// ===== CALCULUS =====
+if(q.startsWith('derivative')||q.startsWith('d/dx')){
+  let expr=q.replace(/^(derivative|d\/dx)/,'').replace(/of /,'').trim();
+  if(expr.includes('sin')) return R('📐 MATH ENGINE - DERIVATIVE','d/dx(sin x)=cos x','cos x');
+  if(expr.includes('cos')) return R('📐 MATH ENGINE - DERIVATIVE','d/dx(cos x)=-sin x','-sin x');
+  if(expr.includes('tan')) return R('📐 MATH ENGINE - DERIVATIVE','d/dx(tan x)=sec²x','sec²x');
+  if(expr.includes('e^x')) return R('📐 MATH ENGINE - DERIVATIVE','d/dx(e^x)=e^x','e^x');
+  if(expr.includes('ln')) return R('📐 MATH ENGINE - DERIVATIVE','d/dx(ln x)=1/x','1/x');
+  if(expr.includes('x')) return R('📐 MATH ENGINE - DERIVATIVE','d/dx(xⁿ)=n·xⁿ⁻¹',derivativePoly(expr));
+}
+if(q.startsWith('integration')||q.startsWith('integrate')){
+  let expr=q.replace(/^(integration|integrate)/,'').replace(/of /,'').trim();
+  if(expr.includes('sin')) return R('📐 MATH ENGINE - INTEGRATION','∫sin x=-cos x+C','-cos x + C');
+  if(expr.includes('cos')) return R('📐 MATH ENGINE - INTEGRATION','∫cos x=sin x+C','sin x + C');
+  if(expr.includes('e^x')) return R('📐 MATH ENGINE - INTEGRATION','∫e^x=e^x+C','e^x + C');
+  if(expr.includes('x')) return R('📐 MATH ENGINE - INTEGRATION','∫xⁿ=xⁿ⁺¹/(n+1)+C',integrationPoly(expr));
+}
+if(q.startsWith('limit')){
+  if(q.includes('sinx/x')) return R('📐 MATH ENGINE - LIMIT','lim sinx/x=1','1');
+  if(q.includes('1/x')) return R('📐 MATH ENGINE - LIMIT','lim 1/x=0','0');
+  return R('📐 MATH ENGINE - LIMIT','Limit','sinx/x→1, 1/x→0');
+}
+// ===== ALGEBRA POWER =====
 if(q.includes('^')){
   let qq=q.replace(/\s/g,'');
   if(qq.includes('(a+b)^2')) return R('📐 MATH ENGINE - DEDUCTION','(a+b)²','a² + 2ab + b²');
   if(qq.includes('(a-b)^2')) return R('📐 MATH ENGINE - DEDUCTION','(a-b)²','a² - 2ab + b²');
   if(qq.includes('(a+b)^3')) return R('📐 MATH ENGINE - DEDUCTION','(a+b)³','a³ + 3a²b + 3ab² + b³');
+  if(qq.includes('(a-b)^3')) return R('📐 MATH ENGINE - DEDUCTION','(a-b)³','a³ - 3a²b + 3ab² - b³');
   if(qq.includes('a^2-b^2')) return R('📐 MATH ENGINE - DEDUCTION','a²-b²','(a+b)(a-b)');
+  if(qq.includes('a^3-b^3')) return R('📐 MATH ENGINE - DEDUCTION','a³-b³','(a-b)(a²+ab+b²)');
+  if(qq.includes('a^3+b^3')) return R('📐 MATH ENGINE - DEDUCTION','a³+b³','(a+b)(a²-ab+b²)');
   let parts=q.split('^');let a=parseFloat(parts[0].replace(/[^0-9.]/g,''));let b=parseFloat(parts[1].replace(/[^0-9.\-]/g,''));if(!isNaN(a)&&!isNaN(b)) return R('📐 MATH ENGINE - POWER',`${a}^${b}`,Math.pow(a,b).toLocaleString('en-IN'));
 }
-// Trig
-if(q.startsWith('sin')&&n.length>=1) return R('📐 MATH ENGINE - TRIG',`sin ${n[0]}°`,Math.sin(n[0]*Math.PI/180).toFixed(4));
-if(q.startsWith('cos')&&n.length>=1) return R('📐 MATH ENGINE - TRIG',`cos ${n[0]}°`,Math.cos(n[0]*Math.PI/180).toFixed(4));
-if(q.startsWith('tan')&&n.length>=1) return R('📐 MATH ENGINE - TRIG',`tan ${n[0]}°`,Math.tan(n[0]*Math.PI/180).toFixed(4));
-if(q.startsWith('pythagoras')&&n.length>=2) return R('📐 MATH ENGINE - PYTHAGORAS',`c²=${n[0]}²+${n[1]}²`,`c=${Math.sqrt(n[0]*n[0]+n[1]*n[1]).toFixed(2)}`);
-// Mensuration
-if(q.startsWith('area circle')&&n.length>=1) return R('📐 MATH ENGINE - MENSURATION',`πr²`,(Math.PI*n[0]*n[0]).toFixed(2));
-if(q.startsWith('area triangle')&&n.length>=2) return R('📐 MATH ENGINE - MENSURATION',`1/2 x B x H`,(0.5*n[0]*n[1]));
-if(q.startsWith('volume cube')&&n.length>=1) return R('📐 MATH ENGINE - MENSURATION',`Side³`,Math.pow(n[0],3));
-if(q.startsWith('volume cylinder')&&n.length>=2) return R('📐 MATH ENGINE - MENSURATION',`πr²h`,(Math.PI*n[0]*n[0]*n[1]).toFixed(2));
-if(q.startsWith('volume sphere')&&n.length>=1) return R('📐 MATH ENGINE - MENSURATION',`4/3 πr³`,((4/3)*Math.PI*Math.pow(n[0],3)).toFixed(2));
-// AP GP
-if(q.startsWith('ap')&&n.length>=3){let [a,d,nn]=n;return R('📐 MATH ENGINE - AP',`Tn=a+(n-1)d, Sn=n/2[2a+(n-1)d]`,`Tn=${a+(nn-1)*d}, Sn=${(nn/2)*(2*a+(nn-1)*d)}`);}
-if(q.startsWith('gp')&&n.length>=3){let [a,r,nn]=n;return R('📐 MATH ENGINE - GP',`Tn=a·rⁿ⁻¹`,`Tn=${a*Math.pow(r,nn-1)}`);}
-// Calculus
-if(q.startsWith('derivative')){let expr=q.replace('derivative','').trim();if(expr.includes('sin')) return R('📐 DERIVATIVE','d/dx sin x','cos x');if(expr.includes('x')) return R('📐 DERIVATIVE','d/dx xⁿ',derivativePoly(expr));}
-if(q.startsWith('integration')){let expr=q.replace('integration','').trim();if(expr.includes('sin')) return R('📐 INTEGRATION','∫ sin x','-cos x + C');if(expr.includes('x')) return R('📐 INTEGRATION','∫ xⁿ',integrationPoly(expr));}
-if(q.startsWith('limit')){if(q.includes('sinx/x')) return R('📐 LIMIT','lim sinx/x','1');}
-// Basic
+// ===== QUADRATIC FORMULA =====
+if(q.startsWith('quadratic')&&n.length>=3){let [a,b,c]=n;let D=b*b-4*a*c;if(D<0) return R('📐 QUADRATIC',`D=${D}`,'No Real Roots');let r1=(-b+Math.sqrt(D))/(2*a),r2=(-b-Math.sqrt(D))/(2*a);return R('📐 QUADRATIC',`D=${D}`,`x1=${r1.toFixed(2)}, x2=${r2.toFixed(2)}`);}
+if(q.startsWith('matrix')&&n.length>=4){let det=n[0]*n[3]-n[1]*n[2];return R('📐 MATRIX',`Det=${n[0]}*${n[3]}-${n[1]}*${n[2]}`,`Det=${det}`);}
+// ===== TRIG =====
+if(q.startsWith('sin')&&n.length>=1) return R('📐 TRIG',`sin ${n[0]}°`,Math.sin(n[0]*Math.PI/180).toFixed(4));
+if(q.startsWith('cos')&&n.length>=1) return R('📐 TRIG',`cos ${n[0]}°`,Math.cos(n[0]*Math.PI/180).toFixed(4));
+if(q.startsWith('tan')&&n.length>=1) return R('📐 TRIG',`tan ${n[0]}°`,Math.tan(n[0]*Math.PI/180).toFixed(4));
+if(q.startsWith('pythagoras')&&n.length>=2) return R('📐 PYTHAGORAS',`c²=${n[0]}²+${n[1]}²`,`c=${Math.sqrt(n[0]*n[0]+n[1]*n[1]).toFixed(2)}`);
+if(q.includes('trig identity')) return R('📐 TRIG IDENTITY','sin²+cos²=1, 1+tan²=sec², sin2θ=2sinθcosθ','All Identities');
+// ===== MENSURATION =====
+if(q.startsWith('area circle')&&n.length>=1) return R('📐 MENSURATION',`πr²`,(PI*n[0]*n[0]).toFixed(2)+' sq unit');
+if(q.startsWith('area triangle')&&n.length>=2) return R('📐 MENSURATION',`1/2 x B x H`,(0.5*n[0]*n[1])+' sq unit');
+if(q.startsWith('area square')&&n.length>=1) return R('📐 MENSURATION',`Side²`,(n[0]*n[0])+' sq unit');
+if(q.startsWith('area rectangle')&&n.length>=2) return R('📐 MENSURATION',`L x B`,(n[0]*n[1])+' sq unit');
+if(q.startsWith('perimeter circle')&&n.length>=1) return R('📐 MENSURATION',`2πr`,(2*PI*n[0]).toFixed(2));
+if(q.startsWith('volume cube')&&n.length>=1) return R('📐 MENSURATION',`Side³`,Math.pow(n[0],3));
+if(q.startsWith('volume cylinder')&&n.length>=2) return R('📐 MENSURATION',`πr²h`,(PI*n[0]*n[0]*n[1]).toFixed(2));
+if(q.startsWith('volume sphere')&&n.length>=1) return R('📐 MENSURATION',`4/3 πr³`,((4/3)*PI*Math.pow(n[0],3)).toFixed(2));
+if(q.startsWith('volume cone')&&n.length>=2) return R('📐 MENSURATION',`1/3 πr²h`,((1/3)*PI*n[0]*n[0]*n[1]).toFixed(2));
+// ===== AP GP =====
+if(q.startsWith('ap')&&n.length>=3){let [a,d,nn]=n;return R('📐 AP',`Tn=a+(n-1)d, Sn=n/2[2a+(n-1)d]`,`Tn=${a+(nn-1)*d}, Sn=${(nn/2)*(2*a+(nn-1)*d)}`);}
+if(q.startsWith('gp')&&n.length>=3){let [a,r,nn]=n;return R('📐 GP',`Tn=a·rⁿ⁻¹`,`Tn=${a*Math.pow(r,nn-1)}`);}
+// ===== PHYSICS =====
+if(q.startsWith('force')&&n.length>=2) return R('⚡ PHYSICS - MECHANICS',`F=m x a`,(n[0]*n[1])+' N');
+if(q.startsWith('motion')&&n.length>=3){let v=n[0]+n[1]*n[2],s=n[0]*n[2]+0.5*n[1]*n[2]*n[2];return R('⚡ PHYSICS - MOTION','v=u+at, s=ut+1/2at²',`v=${v}, s=${s}`);}
+if(q.startsWith('weight')&&n.length>=1) return R('⚡ PHYSICS - GRAVITY',`W=m x g`,(n[0]*G).toFixed(2)+' N');
+if(q.startsWith('kinetic')||q.startsWith('ke ')){if(n.length>=2) return R('⚡ PHYSICS - ENERGY','KE=1/2 mv²',(0.5*n[0]*n[1]*n[1])+' Joule');}
+if(q.startsWith('potential')||q.startsWith('pe ')){if(n.length>=2) return R('⚡ PHYSICS - ENERGY','PE=mgh',(n[0]*G*n[1]).toFixed(2)+' Joule');}
+if(q.startsWith('work')&&n.length>=2) return R('⚡ PHYSICS - WORK','W=F x s',(n[0]*n[1])+' Joule');
+if(q.startsWith('power')&&n.length>=2) return R('⚡ PHYSICS - POWER','P=W/t',(n[0]/n[1])+' Watt');
+if(q.startsWith('momentum')&&n.length>=2) return R('⚡ PHYSICS - MOMENTUM','p=m x v',(n[0]*n[1])+' kg m/s');
+if(q.startsWith('velocity')&&n.length>=2) return R('⚡ PHYSICS - VELOCITY','v=d/t',(n[0]/n[1]).toFixed(2)+' m/s');
+if(q.startsWith('pressure')&&n.length>=2) return R('⚡ PHYSICS - PRESSURE','P=F/A',(n[0]/n[1])+' Pascal');
+if(q.startsWith('density')&&n.length>=2) return R('⚡ PHYSICS - DENSITY','Density=m/V',(n[0]/n[1])+' kg/m³');
+if(q.startsWith('ohm')&&n.length>=2) return R('⚡ PHYSICS - ELECTRICITY',`I=V/R`,`I=${(n[0]/n[1]).toFixed(2)} A, P=${(n[0]*(n[0]/n[1])).toFixed(2)} Watt`);
+if(q.startsWith('voltage')&&n.length>=2) return R('⚡ PHYSICS - ELECTRICITY','V=I x R',(n[0]*n[1])+' Volt');
+if(q.startsWith('frequency')&&n.length>=2) return R('⚡ PHYSICS - WAVES','f=v/λ',(n[0]/n[1])+' Hz');
+if(q.startsWith('heat')&&n.length>=3) return R('⚡ PHYSICS - HEAT','Q=m x c x ΔT',(n[0]*n[1]*n[2])+' Joule');
+// ===== BASIC MATH =====
 if(q.startsWith('percentage')&&n.length>=2) return R('📐 PERCENTAGE',`${n[0]}/${n[1]}x100`,((n[0]/n[1])*100).toFixed(2)+'%');
+if(q.startsWith('average')&&n.length>=2) return R('📐 AVERAGE','Sum/Count',(n.reduce((a,b)=>a+b,0)/n.length).toFixed(2));
 if(q.startsWith('sqrt')&&n.length>=1) return R('📐 SQRT',`√${n[0]}`,Math.sqrt(n[0]));
+if(q.startsWith('square')&&n.length>=1) return R('📐 SQUARE',`${n[0]}²`,n[0]*n[0]);
+if(q.startsWith('cube')&&n.length>=1) return R('📐 CUBE',`${n[0]}³`,Math.pow(n[0],3));
 if(q.startsWith('factorial')&&n.length>=1){let f=1;for(let i=2;i<=n[0];i++)f*=i;return R('📐 FACTORIAL',`${n[0]}!`,f);}
+if(q.startsWith('hcf')&&n.length>=2){let a=n[0],b=n[1];while(b){let t=b;b=a%b;a=t;}return R('📐 HCF',`HCF`,a);}
+if(q.startsWith('lcm')&&n.length>=2){let a=n[0],b=n[1],x=a,y=b;while(y){let t=y;y=x%y;x=t;}return R('📐 LCM','LCM',(a*b/x));}
+if(q.startsWith('simple interest')&&n.length>=3) return R('📐 SI','SI=P x R x T/100',((n[0]*n[1]*n[2])/100)+' Rs');
 let clean=q.replace(/×/g,'*').replace(/÷/g,'/');
 let m=clean.match(/(\d+\.?\d*)\s*([\+\-\*\/])\s*(\d+\.?\d*)/);
 if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),op=m[2];let r=op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:a/b;return R('📐 MATH ENGINE',`${a} ${op} ${b}`,r);}
-out.innerHTML=`📐 MATH ENGINE\n❓ Mu janini. Screenshot Upload Kara ki Tale Sikhau!`;
+for(let key in DB){for(let it of DB[key].items){if(q.includes(it[0].toLowerCase())){out.innerHTML=`🧠 Reasoning: ${DB[key].name}\n✅ Final Output: ${it[1]}`;return;}}}
+out.innerHTML=`🧠 Reasoning: GENERAL\n❓ Mu janini. Screenshot Upload Kara ki Tale Sikhau!`;
 }
 function googleSearch(){let q=document.getElementById('q').value.trim();if(!q) return alert('Prathame kichhi lekho!');window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');}
 function saveTeach(){let qq=document.getElementById('tq').value.trim(),aa=document.getElementById('ta').value.trim();if(!qq||!aa) return alert('Dita jaka deo!');learned.push({q:qq,a:aa});localStorage.setItem('bikrant_learned',JSON.stringify(learned));alert('Sikhigala!');document.getElementById('tq').value='';document.getElementById('ta').value='';}
