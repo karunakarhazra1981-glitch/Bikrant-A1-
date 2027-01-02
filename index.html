@@ -1,193 +1,117 @@
 <!DOCTYPE html>
-<html lang="or">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bikrant AI - V15 DEBUG FIXED</title>
+<html lang="or"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bikrant AI V20 - Bikrant x Meta AI</title>
 <style>
-body{background:#0b1220;color:#fff;font-family:Arial;padding:12px}
-h1{text-align:center}h1 span{color:#22c55e}
-.card{background:#111c33;border-radius:14px;padding:14px;margin:12px 0}
-textarea,input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0b1220;color:#fff;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#22c55e;color:#000;font-weight:bold;font-size:16px;margin-top:10px}
-button.blue{background:#3b82f6;color:#fff}button.purple{background:#a855f7;color:#fff}
-#answer{background:#0b1220;border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap}
-#drawing{background:#fff;border-radius:12px;padding:10px;margin-top:10px;text-align:center}
-.small{color:#9ca3af;font-size:13px;text-align:center}
-.chip{display:inline-block;background:#1e293b;padding:6px 10px;border-radius:20px;font-size:12px;margin:3px}
-</style>
-</head>
-<body>
-<h1>🤖 Bikrant <span>AI</span></h1>
-<p class="small">KPDH BIKRANT AI | V15 DEBUG FIXED</p>
-<div class="card">
-<h3>💬 Sabu Prasna Lekho</h3>
-<textarea id="q" rows="2" placeholder="Lekho... 45*67 / Veda / 25x+78=x / X^2 +5=67">45*67</textarea>
-<button type="button" onclick="solveNow()">✨ Integrated Ask Karo</button>
-<button class="blue" onclick="googleSearch()">🔍 Google Re Khojo</button>
-<div id="answer">Uttara ethire asiba...</div>
-<div id="drawing"></div>
-<div id="debug" style="color:#f59e0b;font-size:12px;margin-top:8px"></div>
+*{box-sizing:border-box;font-family:system-ui}
+body{background:#0f172a;color:#fff;margin:0;padding:12px}
+.top{background:linear-gradient(90deg,#7c3aed,#2563eb);padding:16px;border-radius:16px;text-align:center}
+.top h1{margin:0;font-size:28px}.top p{margin:4px;opacity:.9}
+.card{background:#1e293b;padding:14px;border-radius:16px;margin-top:12px}
+input,button{width:100%;padding:12px;border-radius:10px;border:none;margin-top:8px;font-size:16px}
+input{background:#0f172a;color:#fff;border:1px solid #334155}
+button{cursor:pointer;font-weight:700}
+.green{background:#22c55e;color:#000}.blue{background:#3b82f6;color:#fff}.purple{background:#a855f7}
+.pink{background:#ec4899}.orange{background:#f59e0b;color:#000}
+.small{font-size:13px;opacity:.8}.out{background:#020617;padding:12px;border-radius:10px;white-space:pre-wrap;margin-top:10px;min-height:60px}
+.flow{background:#fff;color:#111;padding:12px;border-radius:12px;text-align:center;font-weight:700}
+.badge{text-align:center;margin-top:12px;font-size:13px;opacity:.8}
+</style></head><body>
+
+<div class="top">
+<h1>🤖 BIKRANT AI</h1>
+<p>KPDH BIKRANT AI | V20 HYBRID</p>
+<p>Made by <b>Karunakar Hazra</b> | Powered by <b>Bikrant x Meta AI</b></p>
 </div>
+
+<div class="card"><h3>🌊 BIKRANT FLOWCHART</h3>
+<div class="flow">
+START: Problem<br>⬇️<br>🟦 STEP 1: 45×67=3015 - Chhota Uttara<br>⬇️<br>🟩 STEP 2: First Correction - Bug Thik<br>⬇️<br>🟧 STEP 3: Second Correction - Speed/UI<br>⬇️<br>🟪 STEP 4: More Corrections<br>⬇️<br>❓ Error Chhota? YES ✅ -> FINAL | NO ❌ -> Catalan 1,1,2,5,14,42...<br>⬇️<br>🧠 LEARN & UPDATE - Bhul ru Sikhhiba!
+</div><p class="small">Google / Backend Close Hebani! Bhul = Sikhhiba!</p></div>
+
 <div class="card">
-<h3>📐 MATH ENGINE</h3>
+<h3>✍️ Sabu Prasna Lekho</h3>
+<input id="q" placeholder="Jemiti: 45*67, 25x+78=x, Pythagoras, Photo Math..." value="45*67">
+<button class="green" onclick="solveNow()">🤖 Integrated Ask Karo</button>
+<button class="blue" onclick="google()">🔍 Google Re Khojo</button>
+<div class="out" id="out">Uttara ethire asiba...</div>
+</div>
+
+<div class="card"><h3>⚡ MATH ENGINE</h3>
 <button class="purple" onclick="quick('45*67')">45*67 = 3015</button>
-<button class="purple" onclick="quick('25x+78=x')">25x+78=x</button>
-<button class="purple" onclick="quick('X^2 +5=67')">X²+5=67</button>
-<button class="purple" onclick="quick('2x+56=67')">2x+56=67</button>
-<button class="purple" onclick="quick('X^2=4')">X²=4</button>
-<button class="purple" onclick="quick('X^4=16')">X⁴=16</button>
-<button class="purple" onclick="quick('solve 2x+3y=12, x+y=5')">Solve 2 Eq</button>
-<button class="purple" onclick="quick('(a+b)^2')">(a+b)²</button>
-<button class="purple" onclick="quick('derivative x^3')">Derivative x³</button>
-<button class="purple" onclick="quick('sin 30')">sin 30</button>
-<button class="purple" onclick="quick('area circle 7')">Area Circle 7</button>
+<button class="purple" onclick="quick('25x+78=x')">25x+78 = x</button>
+<button class="purple" onclick="quick('X²+5=67')">X²+5 = 67</button>
+<button class="purple" onclick="quick('Pythagoras')">Pythagoras Theorem</button>
+<button class="purple" onclick="quick('Thales')">Thales / BPT</button>
+<button class="purple" onclick="quick('Heron')">Heron Formula</button>
 </div>
-<div class="card">
-<h3>⚡ PHYSICS + VEDA</h3>
-<button class="blue" onclick="quick('force 10 20')">Force 10x20</button>
-<button class="blue" onclick="quick('ohm 12 4')">Ohm 12,4</button>
-<button class="purple" onclick="quick('Veda')">Veda - 4 Vedas</button>
-<button class="purple" onclick="quick('Rigveda kana')">Rigveda Kana?</button>
-<button class="purple" onclick="quick('bisect angle')">Bisect Angle + Chitra</button>
-</div>
-<p class="small">© Karunakar Hazra | KPDH Research | V15 DEBUG</p>
+
+<div class="card"><h3>📚 EXAM MODE - Class 9-10</h3>
+<p id="timer">⏰ Time: 10:00</p><p id="qText">Start Daba!</p>
+<input id="examAns" placeholder="Uttara Lekho...">
+<button class="green" onclick="checkExam()">✅ Check Karo</button>
+<button class="orange" onclick="startExam()">▶️ Exam Start</button>
+<div class="out" id="examResult">Result ethire...</div></div>
+
+<div class="card"><h3>📸 PHOTO RU MATH</h3>
+<input type="file" accept="image/*" onchange="photoMath(this)">
+<img id="preview" style="width:100%;border-radius:10px;display:none;margin-top:8px">
+<div class="out" id="photoResult">Photo Uthao - Bikrant Dekhiba...</div></div>
+
+<div class="card"><h3>🧠 BIKRANT MEMORY</h3>
+<p class="small" id="mem">Memory: Loading...</p>
+<button class="pink" onclick="clearMem()">🗑️ Memory Clear</button></div>
+
+<div class="badge">© Karunakar Hazra | KPDH Research<br>BIKRANT x META AI - Bhul -> Correction -> Bada Heba!</div>
+
 <script>
-// ===== DEBUG - Error Asile Answer re Dekhaiba =====
-window.onerror = function(msg, url, line){
-  document.getElementById('debug').innerHTML = "❌ JS Error Line "+line+": "+msg+"<br>👉 E Screenshot Mate Deo!";
-  document.getElementById('answer').innerHTML = "❌ Error: "+msg+" Line: "+line;
-  return true;
-};
-let learned = JSON.parse(localStorage.getItem('bikrant_learned')||'[]');
-const G=9.80665, PI=Math.PI;
-function derivativePoly(expr){
-  expr=expr.replace(/\s/g,'').replace(/-/g,'+-');
-  let terms=expr.split('+').filter(Boolean);let out=[];
-  for(let t of terms){if(t.includes('x')){let m=t.match(/^(-?\d*\.?\d*)x(?:\^(\d+))?$/);if(!m) continue;let coeff=m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:parseFloat(m[1]);let pow=m[2]?parseInt(m[2]):1;let nc=coeff*pow, np=pow-1;if(nc===0) continue;if(np===0) out.push(''+nc);else if(np===1) out.push(nc===1?'x':nc===-1?'-x':nc+'x');else out.push((nc===1?'':nc===-1?'-':nc)+'x^'+np);}}
-  return out.length?out.join(' + ').replace(/\+ -/g,'- '):'0';
-}
-function integrationPoly(expr){
-  expr=expr.replace(/\s/g,'').replace(/-/g,'+-');
-  let terms=expr.split('+').filter(Boolean);let out=[];
-  for(let t of terms){if(t.includes('x')){let m=t.match(/^(-?\d*\.?\d*)x(?:\^(\d+))?$/);if(!m) continue;let coeff=m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:parseFloat(m[1]);let pow=m[2]?parseInt(m[2]):1;let np=pow+1, nc=coeff/np;let cs=(nc===1?'':nc===-1?'-':(Number.isInteger(nc)?nc:nc.toFixed(2)));if(np===1) out.push(cs+'x');else out.push(cs+'x^'+np);}else if(!isNaN(parseFloat(t))){out.push(t+'x');}}
-  return out.length?out.join(' + ').replace(/\+ -/g,'- ')+' + C':'C';
-}
-const DB={
-veda:{name:"🕉️ Veda",items:[
-["Veda kete","Veda 4 ta - Rigveda, Samaveda, Yajurveda, Atharvaveda"],
-["Rigveda kana","Praise Knowledge - Debata manka prashansa, 1028 Sukta, 10 Mandala"],
-["Samaveda kana","Song Knowledge - Nrutya au Gita ra mula, 1549 Mantra"],
-["Yajurveda kana","Prose Mantras - Puja au Rituals ra Veda"],
-["Atharvaveda kana","Everyday Life - Roga rokiba, Healthy habits ra Veda"],
-["Veda kebe lekha gala","3000 B.C.E, Sanskrit bhasare"],["Om","A+U+M"],
-["Gayatri mantra","Om Bhur Bhuvah Swah - Rigveda ru"],["Gita adhyaya","18 Adhyaya, 700 Sloka"],
-["Brahma","Srusti karta"],["Vishnu","Palana karta"],["Mahesh","Sanhara karta"],
-["Saraswati","Bidya ra Devi"],["Lakshmi","Dhana ra Devi"],["Durga","Sakti ra Devi"],
-["Ganesh","Bidya au Bighna nasa"],["Hanuman","Bala au Bhakti"],["Shiva","Mahadev"],
-["Krishna","Vishnu nka 8ma Avatar"],["Rama","Vishnu nka 7ma Avatar"]
-]},
-odia:{name:"📖 Odia",items:[["Odia bhasa","Odisha ra Matrubhasa"],["Utkal dibasa","1 April 1936"],["Konark","Surya Mandira"],["Puri Jagannath","Char Dham"],["Chilika","Sabuthu bada hrad"],["Bhubaneswar","Odisha Capital"],["Rasagola","Odisha ra - GI Tag"]]},
-history:{name:"🏛️ History",items:[["Bharat swadhin","15 Aug 1947"],["Gandhi janma","2 Oct 1869"],["Subhas Bose","Netaji"],["Taj Mahal","Shah Jahan - Agra"]]},
-english:{name:"🔤 English",items:[["Science","Bigyana - Prakruti ra Gyana"],["Cat","Bilei"],["Dog","Kukura"],["Book artha","Bahi"]]}
-};
-function quick(t){document.getElementById('q').value=t; solveNow();}
+// ===== MEMORY =====
+let MEM = JSON.parse(localStorage.getItem('bikrant_v20')||'{}');
+function saveMem(k,v){ MEM[k]=v; localStorage.setItem('bikrant_v20',JSON.stringify(MEM)); showMem(); }
+function showMem(){ document.getElementById('mem').innerText='Memory: '+Object.keys(MEM).length+' ta Katha Mone Achhi! '+Object.keys(MEM).slice(0,3).join(', '); }
+function clearMem(){ localStorage.removeItem('bikrant_v20'); MEM={}; showMem(); alert('Memory Clear Hela!'); }
+showMem();
+
+// ===== SOLVE =====
+function quick(t){ document.getElementById('q').value=t; solveNow(); }
+function google(){ let q=document.getElementById('q').value; window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank'); }
 function solveNow(){
-  try{ go(); }
-  catch(e){ document.getElementById('answer').innerHTML="❌ Error: "+e.message; }
+  let q=document.getElementById('q').value.trim(); let qq=q.toLowerCase(); let out=document.getElementById('out');
+  if(!q){ out.innerText='Prashna Lekho!'; return; }
+  // Theorem
+  if(qq.includes('pythagoras')){ out.innerText='📐 PYTHAGORAS: a²+b²=c²\nUdaharan: 3,4,5 -> 9+16=25=5² ✅'; saveMem(q,'Pythagoras'); return; }
+  if(qq.includes('thales')||qq.includes('bpt')){ out.innerText='📐 THALES: AD/DB = AE/EC\nJodi DE || BC'; saveMem(q,'Thales'); return; }
+  if(qq.includes('heron')){ out.innerText='📐 HERON: s=(a+b+c)/2\nArea=√[s(s-a)(s-b)(s-c)]\n3,4,5 -> s=6 Area=6'; saveMem(q,'Heron'); return; }
+  // Math
+  try{
+    if(qq.includes('x²')||qq.includes('x^2')){ let n=parseFloat(q.match(/=\s*([0-9.]+)/)?.[1]||'0'); out.innerText='X² = '+n+'\nX = '+Math.sqrt(n).toFixed(2); saveMem(q,out.innerText); return; }
+    if(q.includes('*')||q.includes('+')||q.includes('-')||q.includes('/')){
+      // Linear: 25x+78=x
+      if(q.includes('x')&&q.includes('=')){
+        let parts=q.split('='); let left=parts[0], right=parts[1];
+        // Simple: ax+b=c form - use eval trick for 25x+78=x -> 25x - x = -78 -> 24x=-78
+        // General quick: try solve 25x+78=x
+        let m=left.match(/([0-9.]+)x\+([0-9.]+)/);
+        if(m){ let a=parseFloat(m[1]), b=parseFloat(m[2]), c=parseFloat(right.replace('x','1'))||1; let x=-b/(a-c); out.innerText='Linear Solve:\n'+a+'x+'+b+' = '+right+'\nX = '+x; saveMem(q,x); return; }
+      }
+      let expr=q.replace(/x/g,'*').replace(/X/g,'*');
+      let v=eval(expr); out.innerText='✅ Uttara: '+q+' = '+v+'\n\nBikrant Kahuchhi: Thik Achhi!'; saveMem(q,v); return;
+    }
+  }catch(e){}
+  // Memory check
+  if(MEM[q]){ out.innerText='🧠 Memory ru Milila!\n'+q+' = '+MEM[q]+'\n(Thare Sikhi Thili!)'; return; }
+  out.innerText='🤔 Eta Mu Nije Janini!\n\n🔍 Google Button Daba - Nua Katha Aniba!\n📸 Screenshot Deo - Mu Sikhhiba!\n\nGoogle / Backend Khola Achhi!';
 }
-function go(){
-let qRaw=document.getElementById('q').value.trim();
-if(!qRaw){ document.getElementById('answer').innerHTML="❌ Prathame kichhi lekho!"; return; }
-let q=qRaw.toLowerCase().trim();
-let nums=q.match(/-?\d+\.?\d*/g)||[];let n=nums.map(Number);
-let out=document.getElementById('answer');let draw=document.getElementById('drawing');draw.innerHTML='';
-let R=(title,formula,final)=>{out.innerHTML=`${title}\nFormula: ${formula}\n✅ Final Output: ${final}`;return true;};
-// SINGLE WORD
-if(q==='veda'||q==='ved'||q==='vedas'){ out.innerHTML=`🕉️ VEDA - FULL\n✅ Final Output: Veda 4 ta - Rigveda (Praise Knowledge), Samaveda (Song Knowledge), Yajurveda (Prose Mantras), Atharvaveda (Everyday Life)`;return; }
-// CONSTRUCTION
-if(q.includes('bisect')&&q.includes('angle')){out.innerHTML=`📐 CONSTRUCTION - ANGLE BISECTOR\n✅ Final: ∠AOD = ∠DOC = Kona/2`;draw.innerHTML=`<svg width="300" height="200" viewBox="0 0 300 200"><line x1="40" y1="160" x2="260" y2="160" stroke="black" stroke-width="2"/><line x1="40" y1="160" x2="200" y2="40" stroke="black" stroke-width="2"/><line x1="40" y1="160" x2="200" y2="110" stroke="green" stroke-width="3"/><text x="30" y="180" font-size="14">O</text></svg>`;return;}
-// POWER EQUATION - X^n + C = D
-if(q.includes('=')&&q.includes('x')&&q.includes('^')){
-  let qq=q.replace(/\s/g,'');
-  let mc = qq.match(/^x\^2([\+\-]\d+\.?\d*)=(-?\d+\.?\d*)$/);
-  if(mc){ let c=parseFloat(mc[1]); let d=parseFloat(mc[2]); let val=d-c; let r=Math.sqrt(val); if(Math.abs(r-Math.round(r))<0.001) r=Math.round(r); else r=r.toFixed(3); out.innerHTML=`📐 MATH ENGINE - QUADRATIC\nEquation: x² + ${c} = ${d}\nStep: x² = ${val}\n✅ Final Output: x = ${r} , x = -${r}`;return; }
-  let mn=qq.match(/^x\^(\d+)=(-?\d+\.?\d*)$/);
-  if(mn){let pw=parseInt(mn[1]),c=parseFloat(mn[2]),r=Math.pow(Math.abs(c),1/pw);if(Math.abs(r-Math.round(r))<0.001) r=Math.round(r);else r=r.toFixed(3);if(pw%2===0) return R('📐 HIGHER POWER',`x^${pw}=${c}`,`x=${r}, x=-${r}`);else return R('📐 HIGHER POWER',`x^${pw}=${c}`,`x=${r}`);}
-  let m1x=qq.match(/^x\^2([\+\-]\d*\.?\d*)x=(-?\d+\.?\d*)$/);
-  if(m1x){let b=m1x[1]==='+'?1:m1x[1]==='-'?-1:parseFloat(m1x[1]);let c=parseFloat(m1x[2]);let D=b*b+4*c;let r1=(-b+Math.sqrt(D))/2,r2=(-b-Math.sqrt(D))/2;return R('📐 QUADRATIC',`x²+${b}x=${c}, D=${D}`,`x=${r1.toFixed(2)}, x=${r2.toFixed(2)}`);}
-}
-// 1 EQ 2 UNKNOWN
-if(q.includes('=')&&q.includes('x')&&q.includes('y')&&!q.includes(',')){
-  let qq=q.replace(/\s/g,'');
-  let m=qq.match(/^(-?\d*\.?\d*)x([\+\-]\d*\.?\d*)y([\+\-]\d+\.?\d*)=(-?\d+\.?\d*)$/);
-  if(m){let a=m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:parseFloat(m[1]);let b=m[2]==='+'?1:m[2]==='-'?-1:parseFloat(m[2]);let c=parseFloat(m[3]);let d=parseFloat(m[4]);let rhs=d-c;let yVal=rhs/b,xCoeff=(-a/b);return R('📐 1 EQ 2 UNKNOWN',`${a}x+${b}y+${c}=${d}`, `y = ${yVal} ${xCoeff>=0?'+':''} ${xCoeff}x`);}
-}
-// SOLVE 2 EQ
-if(q.startsWith('solve')&&q.includes('x')&&q.includes('y')){
-  let parts=q.replace('solve','').split(',');
-  if(parts.length>=2){
-    let parseEq=(s)=>{s=s.replace(/\s/g,'');let mm=s.match(/^(-?\d*\.?\d*)x([\+\-]\d*\.?\d*)y=(-?\d+\.?\d*)$/);if(mm){let a=mm[1]===''||mm[1]==='+'?1:mm[1]==='-'?-1:parseFloat(mm[1]);let b=mm[2]==='+'?1:mm[2]==='-'?-1:parseFloat(mm[2]);return [a,b,parseFloat(mm[3])];}return null;};
-    let e1=parseEq(parts[0]),e2=parseEq(parts[1]);
-    if(e1&&e2){let [a,b,c]=e1,[d,e,f]=e2;let det=a*e-b*d;if(det!==0){let x=(c*e-b*f)/det,y=(a*f-c*d)/det;return R('📐 MULTI LINEAR',`${a}x+${b}y=${c}, ${d}x+${e}y=${f}`,`x=${x.toFixed(2)}, y=${y.toFixed(2)}`);}}
-  }
-}
-// LINEAR X DITA PATA
-if(q.includes('=')&&q.includes('x')&&!q.includes('y')){
-  let qq=q.replace(/\s/g,'');
-  let both1 = qq.match(/^(-?\d*\.?\d*)x([\+\-]\d+\.?\d*)=(-?\d*\.?\d*)x$/);
-  if(both1){ let a=both1[1]===''||both1[1]==='+'?1:both1[1]==='-'?-1:parseFloat(both1[1]); let b=parseFloat(both1[2]); let c=both1[3]===''||both1[3]==='+'?1:both1[3]==='-'?-1:parseFloat(both1[3]); let x=-b/(a-c); out.innerHTML=`📐 LINEAR (X Dita Pata)\nEquation: ${a}x + ${b} = ${c}x\n✅ Final Output: x = ${x}`;return; }
-  let both2 = qq.match(/^(-?\d*\.?\d*)x([\+\-]\d+\.?\d*)=(-?\d*\.?\d*)x([\+\-]\d+\.?\d*)$/);
-  if(both2){ let a=both2[1]===''||both2[1]==='+'?1:both2[1]==='-'?-1:parseFloat(both2[1]); let b=parseFloat(both2[2]); let c=both2[3]===''||both2[3]==='+'?1:both2[3]==='-'?-1:parseFloat(both2[3]); let d=parseFloat(both2[4]); let x=(d-b)/(a-c); out.innerHTML=`📐 LINEAR\n✅ Final Output: x = ${x}`;return; }
-  let m1=qq.match(/^(-?\d*\.?\d*)x([\+\-]\d+\.?\d*)=(-?\d+\.?\d*)$/);
-  if(m1){let a=m1[1]===''||m1[1]==='+'?1:m1[1]==='-'?-1:parseFloat(m1[1]);let b=parseFloat(m1[2]);let c=parseFloat(m1[3]);return R('📐 LINEAR',`${a}x+${b}=${c}`,`x=${(c-b)/a}`);}
-  let m2=qq.match(/^(-?\d*\.?\d*)x=(-?\d+\.?\d*)$/);
-  if(m2){let a=m2[1]===''||m2[1]==='+'?1:m2[1]==='-'?-1:parseFloat(m2[1]);let c=parseFloat(m2[2]);return R('📐 LINEAR',`${a}x=${c}`,`x=${c/a}`);}
-}
-if(q.startsWith('derivative')){
-  let expr=q.replace('derivative','').trim();
-  if(expr.includes('sin')) return R('📐 DERIVATIVE','d/dx sin x','cos x');
-  if(expr.includes('x')) return R('📐 DERIVATIVE','d/dx xⁿ',derivativePoly(expr));
-}
-if(q.startsWith('integration')){
-  let expr=q.replace('integration','').trim();
-  if(expr.includes('sin')) return R('📐 INTEGRATION','∫ sin x','-cos x + C');
-  if(expr.includes('x')) return R('📐 INTEGRATION','∫ xⁿ',integrationPoly(expr));
-}
-if(q.startsWith('limit')&&q.includes('sinx/x')) return R('📐 LIMIT','lim sinx/x','1');
-if(q.includes('^')){
-  let qq=q.replace(/\s/g,'');
-  if(qq.includes('(a+b)^2')) return R('📐 DEDUCTION','(a+b)²','a² + 2ab + b²');
-  if(qq.includes('(a-b)^2')) return R('📐 DEDUCTION','(a-b)²','a² - 2ab + b²');
-  if(qq.includes('a^2-b^2')) return R('📐 DEDUCTION','a²-b²','(a+b)(a-b)');
-  let parts=q.split('^');let a=parseFloat(parts[0].replace(/[^0-9.]/g,''));let b=parseFloat(parts[1].replace(/[^0-9.\-]/g,''));if(!isNaN(a)&&!isNaN(b)) return R('📐 POWER',`${a}^${b}`,Math.pow(a,b).toLocaleString('en-IN'));
-}
-if(q.startsWith('sin')&&n.length>=1) return R('📐 TRIG',`sin ${n[0]}°`,Math.sin(n[0]*Math.PI/180).toFixed(4));
-if(q.startsWith('cos')&&n.length>=1) return R('📐 TRIG',`cos ${n[0]}°`,Math.cos(n[0]*Math.PI/180).toFixed(4));
-if(q.startsWith('tan')&&n.length>=1) return R('📐 TRIG',`tan ${n[0]}°`,Math.tan(n[0]*Math.PI/180).toFixed(4));
-if(q.startsWith('area circle')&&n.length>=1) return R('📐 MENSURATION',`πr²`,(PI*n[0]*n[0]).toFixed(2));
-if(q.startsWith('area triangle')&&n.length>=2) return R('📐 MENSURATION',`1/2 x B x H`,(0.5*n[0]*n[1]));
-if(q.startsWith('volume cylinder')&&n.length>=2) return R('📐 MENSURATION',`πr²h`,(PI*n[0]*n[0]*n[1]).toFixed(2));
-if(q.startsWith('ap')&&n.length>=3){let [a,d,nn]=n;return R('📐 AP',`Tn=a+(n-1)d`,`Tn=${a+(nn-1)*d}, Sn=${(nn/2)*(2*a+(nn-1)*d)}`);}
-if(q.startsWith('force')&&n.length>=2) return R('⚡ PHYSICS',`F=m x a`,(n[0]*n[1])+' N');
-if(q.startsWith('ohm')&&n.length>=2) return R('⚡ PHYSICS',`I=V/R`,`I=${(n[0]/n[1]).toFixed(2)} A`);
-if(q.startsWith('ke ')&&n.length>=2) return R('⚡ PHYSICS','KE=1/2 mv²',(0.5*n[0]*n[1]*n[1])+' Joule');
-if(q.startsWith('percentage')&&n.length>=2) return R('📐 PERCENTAGE',`${n[0]}/${n[1]}x100`,((n[0]/n[1])*100).toFixed(2)+'%');
-if(q.startsWith('sqrt')&&n.length>=1) return R('📐 SQRT',`√${n[0]}`,Math.sqrt(n[0]));
-if(q.startsWith('factorial')&&n.length>=1){let f=1;for(let i=2;i<=n[0];i++)f*=i;return R('📐 FACTORIAL',`${n[0]}!`,f);}
-// ===== BASIC MATH - 45*67 EITHI =====
-let clean=q.replace(/×/g,'*').replace(/÷/g,'/');
-let m=clean.match(/(\d+\.?\d*)\s*([\+\-\*\/])\s*(\d+\.?\d*)/);
-if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),op=m[2];let r=op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:a/b;return R('📐 MATH ENGINE',`${a} ${op} ${b}`,r);}
-for(let key in DB){
-  for(let it of DB[key].items){
-    let k=it[0].toLowerCase();
-    if(q.includes(k) || k.includes(q)){ out.innerHTML=`🧠 ${DB[key].name}\n✅ Final Output: ${it[1]}`;return; }
-  }
-}
-out.innerHTML=`🧠 GENERAL\n❓ Mu janini.`;
-}
-function googleSearch(){let q=document.getElementById('q').value.trim();if(!q) return alert('Prathame kichhi lekho!');window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');}
-</script>
-</body>
-</html>
+
+// ===== EXAM =====
+let examQs=[{q:"45*67 = ?",a:"3015"},{q:"2x+56=67, x=?",a:"5.5"},{q:"X²=4, x=?",a:"2"},{q:"Pythagoras: 3,4,? -> ?",a:"5"},{q:"Heron 3,4,5 Area=?",a:"6"},{q:"sin 30 = ?",a:"0.5"},{q:"Force m=10 a=20 F=?",a:"200"},{q:"√2 = ?",a:"1.414"},{q:"Thales: AD/DB = ?",a:"AE/EC"},{q:"(a+b)² = ?",a:"a²+2ab+b²"}];
+let exIdx=0, exScore=0, exTime=600, timerOn=false;
+function startExam(){ exIdx=0; exScore=0; exTime=600; showQ();
+  if(!timerOn){ timerOn=true; setInterval(()=>{ exTime--; let m=Math.floor(exTime/60), s=exTime%60; document.getElementById('timer').innerText=`⏰ Time: ${m}:${s<10?'0':''}${s}`; if(exTime<=0) finishExam(); },1000); } }
+function showQ(){ if(exIdx>=examQs.length){ finishExam(); return; } document.getElementById('qText').innerText=`Q${exIdx+1}: ${examQs[exIdx].q}`; document.getElementById('examAns').value=''; }
+function checkExam(){ let ans=document.getElementById('examAns').value.trim(); let cor=examQs[exIdx].a; if(ans==cor){ exScore++; alert('✅ Thik! +1'); } else { alert(`❌ Bhul! Thik: ${cor}\nBikrant Sikhila!`); saveMem(examQs[exIdx].q,cor); } exIdx++; showQ(); }
+function finishExam(){ document.getElementById('examResult').innerText=`🏆 EXAM SESHA!\nScore: ${exScore}/10\n${exScore>=8?'🥇 Topper!':exScore>=5?'🥈 Bholo!':'📚 Aau Practice!'}`; }
+
+// ===== PHOTO =====
+function photoMath(input){ let f=input.files[0]; if(!f) return; let img=document.getElementById('preview'); img.src=URL.createObjectURL(f); img.style.display='block'; document.getElementById('photoResult').innerText='📸 Photo Milila!\n\n🔍 Bikrant Padhhuchhi...\nPhoto re Thiba Math ku Upara Box re Lekho - Bikrant Solve Kariba + Sikhhiba!\nGoogle / Backend Khola Achhi!'; }
+</script></body></html>
