@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bikrant AI - Physics Engine V1.1</title>
+<title>Bikrant AI - Calculus Engine V2</title>
 <style>
 body{background:#0b1220;color:#fff;font-family:Arial;padding:12px}
 h1{text-align:center}h1 span{color:#22c55e}
@@ -18,33 +18,40 @@ button.blue{background:#3b82f6;color:#fff}button.orange{background:#f59e0b}
 </head>
 <body>
 <h1>🤖 Bikrant <span>AI</span></h1>
-<p class="small">KPDH BIKRANT AI | Physics Engine V1.1 FIXED | SCI-02 | 300 Data</p>
-<p style="text-align:center"><span class="chip">📕 Math 50</span><span class="chip">🔬 Science 50</span><span class="chip">🕉️ Veda 50</span><span class="chip">📖 Odia 50</span><span class="chip">🏛️ History 50</span><span class="chip">🔤 English 50</span><span class="chip">⚡ Physics Fixed</span></p>
+<p class="small">KPDH BIKRANT AI | Calculus Engine V2 | Physics V1.1 | 300 Data</p>
+<p style="text-align:center"><span class="chip">📐 Calculus</span><span class="chip">⚡ Physics</span><span class="chip">📕 Math 50</span><span class="chip">🕉️ Veda 50</span><span class="chip">📖 Odia 50</span></p>
 <div class="card">
 <h3>💬 Integrated Ask Karo</h3>
-<textarea id="q" rows="2" placeholder="Lekho... force 10 20 / motion 0 10 5 / ke 5 20 / pe 2 10 / velocity 100 5"></textarea>
+<textarea id="q" rows="2" placeholder="Lekho... derivative x^3 / integration x^2 / limit sinx/x / force 10 20"></textarea>
 <button onclick="go()">✨ Integrated Ask Karo</button>
 <button class="blue" onclick="googleSearch()">🔍 Google Re Khojo</button>
 <div id="answer">Uttara ethire asiba...</div>
 <div style="display:flex;gap:8px"><button class="orange" style="flex:1" onclick="teach()">👎 Bhul</button><button style="flex:1" onclick="correct()">👍 Thik</button></div>
 </div>
 <div class="card">
-<h3>⚡ Physics Engine - Test Buttons</h3>
-<button class="blue" onclick="quick('force 10 20')">Force: 10 x 20 = 200 N</button>
-<button class="blue" onclick="quick('motion 0 10 5')">Motion: u=0 a=10 t=5</button>
+<h3>📐 Calculus - Test Buttons</h3>
+<button class="blue" onclick="quick('derivative x^3')">Derivative: x³</button>
+<button class="blue" onclick="quick('derivative 3x^2 + 2x')">Derivative: 3x²+2x</button>
+<button class="blue" onclick="quick('derivative sin x')">Derivative: sin x</button>
+<button class="blue" onclick="quick('derivative cos x')">Derivative: cos x</button>
+<button class="blue" onclick="quick('integration x^2')">Integration: x²</button>
+<button class="blue" onclick="quick('integration 3x^2')">Integration: 3x²</button>
+<button class="blue" onclick="quick('integration sin x')">Integration: sin x</button>
+<button class="blue" onclick="quick('limit sinx/x')">Limit: sinx/x → 1</button>
+<button class="blue" onclick="quick('limit 1/x')">Limit: 1/x → 0</button>
+</div>
+<div class="card">
+<h3>⚡ Physics - Test Buttons</h3>
+<button class="blue" onclick="quick('force 10 20')">Force: 10 x 20</button>
 <button class="blue" onclick="quick('ke 5 20')">KE: m=5 v=20</button>
 <button class="blue" onclick="quick('pe 5 10')">PE: m=5 h=10</button>
-<button class="blue" onclick="quick('weight 10')">Weight: m=10</button>
-<button class="blue" onclick="quick('work 50 10')">Work: F=50 s=10</button>
-<button class="blue" onclick="quick('power 100 5')">Power: W=100 t=5</button>
-<button class="blue" onclick="quick('momentum 5 10')">Momentum: m=5 v=10</button>
-<button class="blue" onclick="quick('velocity 100 5')">Velocity: d=100 t=5</button>
+<button class="blue" onclick="quick('76^6')">76^6 Power Test</button>
 </div>
 <div class="card">
 <h3>🧠 Bikrant ku Sikhao</h3>
 <input id="tq" placeholder="Prasna"><input id="ta" placeholder="Uttara" style="margin-top:8px"><button class="blue" onclick="saveTeach()">💾 Sikhao</button>
 </div>
-<p class="small">© Karunakar Hazra | KPDH Research | Physics Intelligence Engine V1.1</p>
+<p class="small">© Karunakar Hazra | KPDH Research | Calculus + Physics Engine</p>
 <script>
 let learned = JSON.parse(localStorage.getItem('bikrant_learned')||'[]');
 function phyMotion(u,a,t){return {v:u+a*t, s:u*t+0.5*a*t*t}}
@@ -55,13 +62,56 @@ function phyPower(w,t){return t<=0?0:w/t}
 function phyMomentum(m,v){return m*v}
 function phyKE(m,v){return 0.5*m*v*v}
 function phyPE(m,h){return m*9.80665*h}
+
+// ===== CALCULUS ENGINE V2 =====
+// Derivative of polynomial: 3x^2+2x+5 -> 6x+2
+function derivativePoly(expr){
+  expr=expr.replace(/\s/g,'').replace(/-/g,'+-');
+  let terms=expr.split('+').filter(Boolean);
+  let out=[];
+  for(let t of terms){
+    if(t.includes('x')){
+      let m=t.match(/^(-?\d*\.?\d*)x(?:\^(\d+))?$/);
+      if(!m) continue;
+      let coeff=m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:parseFloat(m[1]);
+      let pow=m[2]?parseInt(m[2]):1;
+      let nc=coeff*pow, np=pow-1;
+      if(nc===0) continue;
+      if(np===0) out.push(''+nc);
+      else if(np===1) out.push(nc===1?'x':nc===-1?'-x':nc+'x');
+      else out.push((nc===1?'':nc===-1?'-':nc)+'x^'+np);
+    }
+  }
+  return out.length?out.join(' + ').replace(/\+ -/g,'- '):'0';
+}
+function integrationPoly(expr){
+  expr=expr.replace(/\s/g,'').replace(/-/g,'+-');
+  let terms=expr.split('+').filter(Boolean);
+  let out=[];
+  for(let t of terms){
+    if(t.includes('x')){
+      let m=t.match(/^(-?\d*\.?\d*)x(?:\^(\d+))?$/);
+      if(!m) continue;
+      let coeff=m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:parseFloat(m[1]);
+      let pow=m[2]?parseInt(m[2]):1;
+      let np=pow+1, nc=coeff/np;
+      let cs = (nc===1?'':nc===-1?'-':(Number.isInteger(nc)?nc:nc.toFixed(2)));
+      if(np===1) out.push(cs+'x');
+      else out.push(cs+'x^'+np);
+    } else if(!isNaN(parseFloat(t))){
+      out.push(t+'x');
+    }
+  }
+  return out.length?out.join(' + ').replace(/\+ -/g,'- ')+' + C':'C';
+}
+
 const DB = {
-math:{name:"📕 Math",items:[["Joga","a+b"],["Biyoga","a-b"],["Guna","a*b"],["Bhaga","a/b"],["Percentage","Part/Total x 100"],["Profit","Bika-Kina"],["Loss","Kina-Bika"],["Average","Total/Sankhya"],["Area Square","Side x Side"],["Area Rectangle","L x B"],["Area Triangle","1/2 x Base x Height"],["Area Circle","pi r2"],["Perimeter Square","4 x Side"],["Perimeter Rectangle","2(L+B)"],["Perimeter Circle","2 pi r"],["Volume Cube","Side3"],["Volume Cuboid","L x B x H"],["Speed","Distance/Time"],["Distance","Speed x Time"],["Time","Distance/Speed"],["Simple Interest","P x R x T /100"],["Compound Interest","P(1+R/100)^T"],["Algebra 1","(a+b)2=a2+2ab+b2"],["Algebra 2","(a-b)2=a2-2ab+b2"],["Algebra 3","a2-b2=(a+b)(a-b)"],["Algebra 4","(a+b)3=a3+3a2b+3ab2+b3"],["Quadratic","[-b +- sqrt(b2-4ac)]/2a"],["Linear","ax+b=0, x=-b/a"],["Derivative x^n","n x^(n-1)"],["Derivative sin","cos x"],["Derivative cos","-sin x"],["Derivative tan","sec2 x"],["Integration x^n","x^(n+1)/(n+1)+C"],["Integration sin","-cos x +C"],["Integration cos","sin x +C"],["Limit sinx/x","1"],["Sin2+Cos2","1"],["Tan","sin/cos"],["Cot","cos/sin"],["Sec","1/cos"],["Cosec","1/sin"],["HCF","Sabu Sankhya ku bhag kara sankhya"],["LCM","Sabu sankhya ra gunaka"],["Prime","1 au nija chhada bhag hueni"],["Even","2 re bhag hue"],["Odd","2 re bhag hueni"],["Fraction","Upare Laba, Tale Hara"],["Decimal","Dasamika"],["Ratio","Tulana"],["Proportion","Dui Ratio samana"],["Square 1-10","1,4,9,16,25,36,49,64,81,100"]]},
-science:{name:"🔬 Science",items:[["Force","F=m x a"],["Velocity","v=d/t"],["Acceleration","a=v/t"],["Energy","E=mc2"],["Gravity","g=9.8 m/s2"],["Light Speed","3 x 10^8 m/s"],["Sound Speed","343 m/s"],["Oxygen","O2"],["Hydrogen","H2"],["Water","H2O"],["Carbon Dioxide","CO2"],["Photosynthesis","CO2+H2O+Aloka=Glucose+O2"],["Newton 1","Bastu sthira rahe"],["Newton 2","F=m x a"],["Newton 3","Prati kriya ra pratikriya"],["Ohm Law","V=I x R"],["Power","P=V x I"],["Work","W=F x d"],["Pressure","P=F/A"],["Density","Mass/Volume"],["Acid pH","pH < 7"],["Base pH","pH > 7"],["Neutral pH","pH=7"],["Atom","Padartha ra khudra kana"],["Molecule","2+ Atom misiki"],["Cell","Jiba ra ekaka"],["DNA","Bansagata suchana"],["Blood","Rakta - Lal"],["Heart","Hrudaya rakta pump kare"],["Brain","Mastiska - buddhi"],["Lungs","Fusfusa - sas deba"],["Bone","Hada - 206 ta"],["Muscle","Mansa pesi"],["Plant","Gachha"],["Animal","Prani"],["Earth","Pruthibi"],["Moon","Chandra"],["Sun","Surya - Tara"],["Solar System","8 Graha"],["Mercury","Budha - sabuthu chhota"],["Venus","Sukra - sabuthu garam"],["Mars","Mangala - Lal Graha"],["Jupiter","Brihaspati - sabuthu bada"],["Saturn","Sani - Ballaya achhi"],["Uranus","Aruna"],["Neptune","Baruna"],["Rain","Barsa - jalachakra"],["Wind","Pabana"],["Electricity","Bidut"],["Magnet","North-South pole"]]},
-veda:{name:"🕉️ Veda",items:[["Rig Veda","1028 Sukta, 10 Mandala"],["Yajur Veda","Yajna bidhi"],["Sama Veda","Gana ra Veda"],["Atharva Veda","Chikitsa ra Veda"],["Veda Kete","4 ta Veda"],["Upanishad Kete","108 ta"],["Gita Adhyaya","18 Adhyaya, 700 Sloka"],["Gita Kahara","Krishna nka Upadesa"],["Ramayana Kahara","Valmiki"],["Ramayana Sloka","24000 Sloka"],["Mahabharata Kahara","Vyasa"],["Mahabharata Sloka","1 Lakh Sloka"],["Om","A+U+M"],["Gayatri Mantra","Om Bhur Bhuvah Swah"],["Mahamrityunjaya","Om Tryambakam Yajamahe"],["Brahma","Srusti karta"],["Vishnu","Palana karta"],["Mahesh","Sanhara karta"],["Saraswati","Bidya ra Devi"],["Lakshmi","Dhana ra Devi"],["Durga","Sakti ra Devi"],["Ganesh","Bidya au Bighna nasa"],["Hanuman","Bala au Bhakti"],["Shiva","Mahadev"],["Krishna","Vishnu nka 8ma Avatar"],["Rama","Vishnu nka 7ma Avatar"],["Veda Artha","Gyana"],["Vedanta","Veda ra sesa bhaga"],["Yoga","Man au Sarira ra milana"],["Ayurveda","Jibana ra bigyana"],["Dharma","Kartabya"],["Karma","Kama"],["Moksha","Mukti"],["Atma","Jiba ra atma"],["Brahman","Param Atma"],["Ahimsa","Hinsa karibani"],["Satya","Sacha kahiba"],["Yajna","Ahuti deba"],["Mantra","Pabitra sabda"],["Sloka","Sanskrit pada"],["Puran Kete","18 ta Purana"],["Veda Bhasa","Sanskrit"],["Guru","Guru bina gyana nahin"],["Sishya","Sikhiba loka"],["Tapasya","Sadhana"],["Dhyana","Dhyana kariba"],["Puja","Iswara puja"],["Yatra","Tirtha jatra"],["Kashi","Biswanath Mandira"],["Puri","Jagannath Dham"],["Ganga","Pabitra nadi"]]},
-odia:{name:"📖 Odia",items:[["Odia Bhasa","Odisha ra Matrubhasa"],["Odia Dibasa","1 April"],["Utkal Dibasa","1 April 1936"],["Fakir Mohan","Upanyasa ra Janaka"],["Chhamana Atha Guntha","Fakir Mohan nka"],["Gopabandhu","Utkalmani"],["Madhusudan","Utkal Gouraba"],["Jayee Rajguru","Prathama Sangrami"],["Kabi Samrat","Upendra Bhanja"],["Upendra Bhanja","Baidehisa Bilasa"],["Gangadhar Meher","Kabi, Tapaswini"],["Mrutyunjay Rath","Kabi"],["Sarala Das","Mahabharata Odia re"],["Jagannath Das","Bhagabata Odia re"],["Atibadi","Jagannath Das"],["Konark","Surya Mandira"],["Puri Jagannath","Char Dham"],["Lingaraj","Bhubaneswar"],["Chilika","Sabuthu bada hrad"],["Mahanadi","Sabuthu bada nadi"],["Bhubaneswar","Odisha Capital"],["Cuttack","Puruna Capital"],["Rourkela","Steel City"],["Sambalpur","Hirakud"],["Hirakud","Sabuthu lamba bandha"],["Ratha Yatra","Puri - Asadha"],["Raja Parba","Jhia manka parba"],["Kumar Purnima","Laxmi Puja"],["Nuakhai","Nua khadya parba"],["Odissi","Shastriya Nrutya"],["Sambalpuri","Lok Nrutya"],["Pakhala","Odia khadya"],["Rasagola","Odisha ra - GI Tag"],["Chhena Poda","Odisha ra mitha"],["Dahi Bara","Cuttack prasidha"],["Odia Lipi","Brahmi ru asichi"],["Odia Byakarana","Byakarana"],["Swarabarna","A, Aa, I, Ee..."],["Byanjana","Ka, Kha, Ga..."],["Matra","Swara chinha"],["Sandhi","Dui sabda misiba"],["Samasa","Sabda joda"],["Paryayabachi","Samartha sabda"],["Biparita","Ulta artha"],["Odia Sahitya","Bahut dhani"],["Kalinga","Puruna Odisha ra nama"],["Kharavela","Kalinga Raja"],["Ashoka Kalinga","Kalinga Yuddha"],["Biju Patnaik","Purba Mukhyamantri"],["Odisha District","30 ta Jilla"]]},
-history:{name:"🏛️ History",items:[["Bharat Swadhin","15 Aug 1947"],["Gandhi Janma","2 Oct 1869"],["Gandhi Mrutyu","30 Jan 1948"],["Nehru","Prathama PM"],["Subhas Bose","Netaji, Azad Hind"],["Bhagat Singh","23 March 1931 Sahid"],["Rani Laxmibai","Jhansi Rani"],["Shivaji","Maratha Raja"],["Akbar","Mughal Raja - Mahan"],["Ashoka","Maurya Raja"],["Chandragupta","Maurya Pratisthata"],["Buddha","Gautam Buddha - 563 BC"],["Mahavira","Jain - 599 BC"],["Alexander","Sikandar - Bharat asithila"],["Kalinga Yuddha","261 BC Ashoka"],["Panipat 1","1526 Babur"],["Panipat 2","1556 Akbar"],["Panipat 3","1761"],["Sepoy Mutiny","1857"],["Jallianwala","13 April 1919"],["Dandi Yatra","1930 Gandhi"],["Quit India","1942"],["Odisha Alaga","1 April 1936"],["Kharavela","Kalinga Raja"],["Konark Baneile","Narasimha Deva"],["Jagannath Mandira","12th Century"],["Lingaraj Mandira","11th Century"],["British Asila","1600 East India"],["Plassey Yuddha","1757"],["Buxar Yuddha","1764"],["Taj Mahal","Shah Jahan - Agra"],["Red Fort","Delhi - Shah Jahan"],["Qutub Minar","Delhi"],["Hampi","Vijayanagara"],["Chola Raja","Dakshina Bharat"],["Chalukya","Karnataka"],["Pallava","Tamil Nadu"],["Mughal Pratistha","1526 Babur"],["Mughal Sesa","1857 Bahadur Shah"],["Sikh Guru 1","Guru Nanak"],["Guru Gobind","10ma Guru"],["Tipu Sultan","Mysore - Sher"],["Ranjit Singh","Punjab Raja"],["Laxman Sen","Bengal"],["Vikramaditya","Ujjain Raja"],["Harsha","Harshavardhana"],["Kanishka","Kushana Raja"],["Samudragupta","Gupta - Bharat Napoleon"],["Gupta Yuga","Golden Age"],["Harappa","Sindhu Sabhyata"]]},
-english:{name:"🔤 English",items:[["Noun","Naam - Ram, Book"],["Pronoun","Badalare - He, She, It"],["Verb","Kama - Go, Eat"],["Adjective","Guna - Good, Big"],["Adverb","Dhanga - Quickly"],["Preposition","Sthana - In, On, At"],["Conjunction","Joda - And, But"],["Interjection","Ashcharya - Oh!, Wow!"],["Tense Kete","3 ta - Past, Present, Future"],["Present Simple","I go"],["Past Simple","I went"],["Future Simple","I will go"],["Singular","Gote - Boy"],["Plural","Bahut - Boys"],["Opposite Good","Bad"],["Opposite Big","Small"],["Opposite Hot","Cold"],["Opposite Happy","Sad"],["Opposite Rich","Poor"],["Opposite Fast","Slow"],["Synonym Happy","Joyful"],["Synonym Big","Large"],["Synonym Fast","Quick"],["Synonym Smart","Clever"],["Apple Artha","Sebu"],["Book Artha","Bahi"],["Water Artha","Pani"],["Sun Artha","Surya"],["Moon Artha","Chandra"],["I Am","Mu achhi"],["You Are","Tume achha"],["He Is","Se achhi"],["We Are","Ame achhu"],["They Are","Semane achhanti"],["Good Morning","Subha Sakala"],["Thank You","Dhanyabad"],["Welcome","Swagata"],["Sorry","Dukkhita"],["Please","Dayakari"],["How Are You","Tume kemiti achha"],["What Is Your Name","Tuma nama kana"],["Where Are You","Tume kouthi"],["I Love You","Mu tuma ku bhala pae"],["Cat","Bilei"],["Dog","Kukura"],["Cow","Gai"],["Bird","Pakhi"],["Fish","Machha"],["Flower","Phula"],["Tree","Gachha"],["House","Ghara"]]}
+math:{name:"📕 Math",items:[["Joga","a+b"],["Biyoga","a-b"],["Guna","a*b"],["Bhaga","a/b"],["Percentage","Part/Total x 100"],["Profit","Bika-Kina"],["Average","Total/Sankhya"],["Area Square","Side x Side"],["Area Circle","pi r2"],["Area Triangle","1/2 x Base x Height"],["Perimeter Square","4 x Side"],["Perimeter Circle","2 pi r"],["Speed","Distance/Time"],["Simple Interest","P x R x T /100"],["Algebra 1","(a+b)2=a2+2ab+b2"],["Algebra 2","(a-b)2=a2-2ab+b2"],["Quadratic","[-b +- sqrt(b2-4ac)]/2a"],["Derivative x^n","n x^(n-1)"],["Derivative sin","cos x"],["Derivative cos","-sin x"],["Derivative tan","sec2 x"],["Derivative e^x","e^x"],["Derivative ln x","1/x"],["Integration x^n","x^(n+1)/(n+1)+C"],["Integration sin","-cos x +C"],["Integration cos","sin x +C"],["Integration e^x","e^x +C"],["Limit sinx/x","1"],["Sin2+Cos2","1"],["Tan","sin/cos"]]},
+science:{name:"🔬 Science",items:[["Force","F=m x a"],["Velocity","v=d/t"],["Energy","E=mc2"],["Gravity","g=9.8 m/s2"],["Light Speed","3 x 10^8 m/s"],["Water","H2O"],["Photosynthesis","CO2+H2O+Aloka=Glucose+O2"],["Newton 1","Bastu sthira rahe"],["Newton 2","F=m x a"],["Ohm Law","V=I x R"],["Power","P=V x I"],["Work","W=F x d"],["Cell","Jiba ra ekaka"],["DNA","Bansagata suchana"],["Heart","Hrudaya rakta pump kare"],["Brain","Mastiska - buddhi"],["Sun","Surya - Tara"],["Moon","Chandra"],["Earth","Pruthibi"]]},
+veda:{name:"🕉️ Veda",items:[["Rig Veda","1028 Sukta, 10 Mandala"],["Yajur Veda","Yajna bidhi"],["Sama Veda","Gana ra Veda"],["Atharva Veda","Chikitsa ra Veda"],["Veda Kete","4 ta Veda"],["Upanishad Kete","108 ta"],["Gita Adhyaya","18 Adhyaya, 700 Sloka"],["Gita Kahara","Krishna nka Upadesa"],["Ramayana Kahara","Valmiki"],["Mahabharata Kahara","Vyasa"],["Om","A+U+M"],["Gayatri Mantra","Om Bhur Bhuvah Swah"],["Mahamrityunjaya","Om Tryambakam Yajamahe"],["Brahma","Srusti karta"],["Vishnu","Palana karta"],["Mahesh","Sanhara karta"],["Saraswati","Bidya ra Devi"],["Lakshmi","Dhana ra Devi"],["Durga","Sakti ra Devi"],["Ganesh","Bidya au Bighna nasa"],["Hanuman","Bala au Bhakti"],["Shiva","Mahadev"],["Krishna","Vishnu nka 8ma Avatar"],["Rama","Vishnu nka 7ma Avatar"],["Dharma","Kartabya"],["Karma","Kama"],["Moksha","Mukti"],["Atma","Jiba ra atma"],["Ahimsa","Hinsa karibani"],["Satya","Sacha kahiba"],["Yoga","Man au Sarira ra milana"],["Ayurveda","Jibana ra bigyana"]]},
+odia:{name:"📖 Odia",items:[["Odia Bhasa","Odisha ra Matrubhasa"],["Utkal Dibasa","1 April 1936"],["Fakir Mohan","Upanyasa ra Janaka"],["Gopabandhu","Utkalmani"],["Jayee Rajguru","Prathama Sangrami"],["Kabi Samrat","Upendra Bhanja"],["Sarala Das","Mahabharata Odia re"],["Jagannath Das","Bhagabata Odia re"],["Konark","Surya Mandira"],["Puri Jagannath","Char Dham"],["Chilika","Sabuthu bada hrad"],["Mahanadi","Sabuthu bada nadi"],["Bhubaneswar","Odisha Capital"],["Ratha Yatra","Puri - Asadha"],["Rasagola","Odisha ra - GI Tag"],["Odissi","Shastriya Nrutya"]]},
+history:{name:"🏛️ History",items:[["Bharat Swadhin","15 Aug 1947"],["Gandhi Janma","2 Oct 1869"],["Subhas Bose","Netaji, Azad Hind"],["Bhagat Singh","23 March 1931 Sahid"],["Ashoka","Maurya Raja"],["Buddha","Gautam Buddha - 563 BC"],["Kalinga Yuddha","261 BC Ashoka"],["Sepoy Mutiny","1857"],["Jallianwala","13 April 1919"],["Dandi Yatra","1930 Gandhi"],["Quit India","1942"],["Odisha Alaga","1 April 1936"],["Taj Mahal","Shah Jahan - Agra"]]},
+english:{name:"🔤 English",items:[["Noun","Naam - Ram, Book"],["Verb","Kama - Go, Eat"],["Adjective","Guna - Good, Big"],["Tense Kete","3 ta - Past, Present, Future"],["Good Morning","Subha Sakala"],["Thank You","Dhanyabad"],["Cat","Bilei"],["Dog","Kukura"],["Book Artha","Bahi"],["Water Artha","Pani"]]}
 };
 function quick(t){document.getElementById('q').value=t;go();}
 function go(){
@@ -71,19 +121,73 @@ let q=qRaw.toLowerCase().trim();
 let nums=q.match(/-?\d+\.?\d*/g)||[];
 let n=nums.map(Number);
 let out=document.getElementById('answer');
-// --- PHYSICS ENGINE V1.1 FIXED - startsWith use kali ---
-if(q.startsWith('force') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: F = m x a\n= ${n[0]} x ${n[1]}\n✅ Final Output: ${phyForce(n[0],n[1])} N`;return;}
-if(q.startsWith('motion') && n.length>=3){let r=phyMotion(n[0],n[1],n[2]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: v=u+at , s=ut+1/2at²\nu=${n[0]}, a=${n[1]}, t=${n[2]}\n✅ Final Output: v=${r.v} m/s, s=${r.s} m`;return;}
-if((q.startsWith('kinetic')||q.startsWith('ke ')) && n.length>=2){let r=phyKE(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: KE = 1/2 mv² = 0.5 x ${n[0]} x ${n[1]}²\n✅ Final Output: ${r} Joule`;return;}
-if((q.startsWith('potential')||q.startsWith('pe ')) && n.length>=2){let r=phyPE(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: PE = mgh = ${n[0]} x 9.80665 x ${n[1]}\n✅ Final Output: ${r.toFixed(2)} Joule`;return;}
-if(q.startsWith('weight') && n.length>=1){let r=phyWeight(n[0]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: W = m x g\n✅ Final Output: ${r.toFixed(2)} N`;return;}
-if(q.startsWith('work') && n.length>=2){let r=phyWork(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: W = F x s\n✅ Final Output: ${r} Joule`;return;}
-if(q.startsWith('power') && n.length>=2){let r=phyPower(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: P = W / t\n✅ Final Output: ${r} Watt`;return;}
-if(q.startsWith('momentum') && n.length>=2){let r=phyMomentum(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: p = m x v\n✅ Final Output: ${r} kg m/s`;return;}
-if(q.startsWith('velocity') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: v = d / t = ${n[0]} / ${n[1]}\n✅ Final Output: ${(n[0]/n[1]).toFixed(2)} m/s`;return;}
+// ===== CALCULUS =====
+if(q.startsWith('derivative')||q.startsWith('d/dx')||q.startsWith('differentiate')){
+  let expr=q.replace(/^(derivative|d\/dx|differentiate)/,'').replace(/of /,'').trim();
+  if(expr.includes('sin')){out.innerHTML=`📐 Reasoning: CALCULUS - DERIVATIVE\nFormula: d/dx(sin x) = cos x\n✅ Final Output: cos x`;return;}
+  if(expr.includes('cos')){out.innerHTML=`📐 Reasoning: CALCULUS - DERIVATIVE\nFormula: d/dx(cos x) = -sin x\n✅ Final Output: -sin x`;return;}
+  if(expr.includes('tan')){out.innerHTML=`📐 Reasoning: CALCULUS - DERIVATIVE\nFormula: d/dx(tan x) = sec²x\n✅ Final Output: sec²x`;return;}
+  if(expr.includes('e^x')||expr==='e^x'){out.innerHTML=`📐 Reasoning: CALCULUS - DERIVATIVE\nFormula: d/dx(e^x) = e^x\n✅ Final Output: e^x`;return;}
+  if(expr.includes('ln')){out.innerHTML=`📐 Reasoning: CALCULUS - DERIVATIVE\nFormula: d/dx(ln x) = 1/x\n✅ Final Output: 1/x`;return;}
+  if(expr.includes('x')){
+    let r=derivativePoly(expr);
+    out.innerHTML=`📐 Reasoning: CALCULUS - DERIVATIVE\nFormula: d/dx(xⁿ) = n·xⁿ⁻¹\nInput: ${expr}\n✅ Final Output: ${r}`;return;
+  }
+}
+if(q.startsWith('integration')||q.startsWith('integrate')||q.startsWith('∫')){
+  let expr=q.replace(/^(integration|integrate|∫)/,'').replace(/of /,'').trim();
+  if(expr.includes('sin')){out.innerHTML=`📐 Reasoning: CALCULUS - INTEGRATION\nFormula: ∫sin x dx = -cos x + C\n✅ Final Output: -cos x + C`;return;}
+  if(expr.includes('cos')){out.innerHTML=`📐 Reasoning: CALCULUS - INTEGRATION\nFormula: ∫cos x dx = sin x + C\n✅ Final Output: sin x + C`;return;}
+  if(expr.includes('e^x')){out.innerHTML=`📐 Reasoning: CALCULUS - INTEGRATION\nFormula: ∫e^x dx = e^x + C\n✅ Final Output: e^x + C`;return;}
+  if(expr==='1/x'||expr.includes('1/x')){out.innerHTML=`📐 Reasoning: CALCULUS - INTEGRATION\nFormula: ∫1/x dx = ln|x| + C\n✅ Final Output: ln|x| + C`;return;}
+  if(expr.includes('x')){
+    let r=integrationPoly(expr);
+    out.innerHTML=`📐 Reasoning: CALCULUS - INTEGRATION\nFormula: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C\nInput: ${expr}\n✅ Final Output: ${r}`;return;
+  }
+}
+if(q.startsWith('limit')){
+  if(q.includes('sin')&&q.includes('x/x')||q.includes('sinx/x')){out.innerHTML=`📐 Reasoning: CALCULUS - LIMIT\nFormula: lim x→0 sinx/x = 1\n✅ Final Output: 1`;return;}
+  if(q.includes('1/x')){out.innerHTML=`📐 Reasoning: CALCULUS - LIMIT\nFormula: lim x→∞ 1/x = 0\n✅ Final Output: 0`;return;}
+  if(q.includes('(1+1/n)')||q.includes('(1+1/')){out.innerHTML=`📐 Reasoning: CALCULUS - LIMIT\nFormula: lim n→∞ (1+1/n)ⁿ = e\n✅ Final Output: e = 2.718...`;return;}
+  if(q.includes('x->')||q.includes('x→')){
+    let m=q.match(/x\s*(?:->|→)\s*(-?\d+\.?\d*)/);
+    if(m){out.innerHTML=`📐 Reasoning: CALCULUS - LIMIT\nx → ${m[1]} re value basao\n✅ Final Output: Check kara - ${qRaw} re x=${m[1]} basale asiba`;return;}
+  }
+  out.innerHTML=`📐 Reasoning: CALCULUS - LIMIT\nFormula: Limit mane x kete pakha galabele function kete heba\n✅ Final Output: sinx/x → 1, 1/x → 0, (1+1/n)^n → e`;return;
+}
+// ===== POWER ^ =====
+if(q.includes('^')){
+  let parts=q.split('^');
+  let a=parseFloat(parts[0].replace(/[^0-9.]/g,''));
+  let b=parseFloat(parts[1].replace(/[^0-9.\-]/g,''));
+  let r=Math.pow(a,b);
+  out.innerHTML=`🧠 Reasoning: MATHEMATICS - POWER\nFormula: ${a} ^ ${b}\n✅ Final Output: ${r.toLocaleString('en-IN')}`;return;
+}
+// ===== PHYSICS =====
+if(q.startsWith('force') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: F = m x a = ${n[0]} x ${n[1]}\n✅ Final Output: ${phyForce(n[0],n[1])} N`;return;}
+if(q.startsWith('motion') && n.length>=3){let r=phyMotion(n[0],n[1],n[2]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: v=u+at , s=ut+1/2at²\n✅ Final Output: v=${r.v} m/s, s=${r.s} m`;return;}
+if((q.startsWith('kinetic')||q.startsWith('ke ')) && n.length>=2){let r=phyKE(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: KE = 1/2 mv²\n✅ Final Output: ${r} Joule`;return;}
+if((q.startsWith('potential')||q.startsWith('pe ')) && n.length>=2){let r=phyPE(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: PE = mgh\n✅ Final Output: ${r.toFixed(2)} Joule`;return;}
+if(q.startsWith('weight') && n.length>=1){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: W = m x g\n✅ Final Output: ${phyWeight(n[0]).toFixed(2)} N`;return;}
+if(q.startsWith('work') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: W = F x s\n✅ Final Output: ${phyWork(n[0],n[1])} Joule`;return;}
+if(q.startsWith('power') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: P = W / t\n✅ Final Output: ${phyPower(n[0],n[1])} Watt`;return;}
+if(q.startsWith('momentum') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: p = m x v\n✅ Final Output: ${phyMomentum(n[0],n[1])} kg m/s`;return;}
+if(q.startsWith('velocity') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: v = d / t\n✅ Final Output: ${(n[0]/n[1]).toFixed(2)} m/s`;return;}
 if(q.startsWith('speed') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: Speed = Distance / Time\n✅ Final Output: ${(n[0]/n[1]).toFixed(2)} m/s`;return;}
-if(q.startsWith('acceleration') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: a = v / t\n✅ Final Output: ${(n[0]/n[1]).toFixed(2)} m/s²`;return;}
-// --- NORMAL MATH ---
+// ===== NORMAL MATH =====
 let clean=q.replace(/×/g,'*').replace(/÷/g,'/');
 let m=clean.match(/(\d+\.?\d*)\s*([\+\-\*\/])\s*(\d+\.?\d*)/);
-if(m && !q.startsWith('force') && !q.startsWith('motion')){let a=parseFloat(m[1]),b=parseFloat(m
+if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),op=m[2];let r=op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:a/b;out.innerHTML=`🧠 Reasoning: MATHEMATICS\n✅ Final Output: ${a} ${op} ${b} = ${r}`;return;}
+if(q.startsWith('sqrt') && n.length>=1){out.innerHTML=`🧠 Reasoning: MATHEMATICS\n✅ Final Output: √${n[0]} = ${Math.sqrt(n[0])}`;return;}
+let lf=learned.find(k=>q.includes(k.q.toLowerCase()));
+if(lf){out.innerHTML=`🧠 Reasoning: LEARNED\n✅ Final Output: ${lf.a}`;return;}
+for(let key in DB){for(let it of DB[key].items){if(q.includes(it[0].toLowerCase())){out.innerHTML=`🧠 Reasoning: ${DB[key].name}\n✅ Final Output: ${it[1]}`;return;}}}
+out.innerHTML=`🧠 Reasoning: GENERAL\n❓ Mu janini. Google Button Daba ki Tale Sikhau!`;
+}
+function googleSearch(){let q=document.getElementById('q').value.trim();if(!q) return alert('Prathame kichhi lekho!');window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');}
+function teach(){document.getElementById('tq').value=document.getElementById('q').value;}
+function correct(){alert('Dhanyabad! Bikrant sikhigala!');}
+function saveTeach(){let qq=document.getElementById('tq').value.trim(),aa=document.getElementById('ta').value.trim();if(!qq||!aa) return alert('Dita jaka deo!');learned.push({q:qq,a:aa});localStorage.setItem('bikrant_learned',JSON.stringify(learned));alert('Sikhigala!');document.getElementById('tq').value='';document.getElementById('ta').value='';}
+</script>
+</body>
+</html>
