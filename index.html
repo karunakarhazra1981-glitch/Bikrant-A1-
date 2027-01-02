@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bikrant AI - Physics Engine V1</title>
+<title>Bikrant AI - Physics Engine V1.1</title>
 <style>
 body{background:#0b1220;color:#fff;font-family:Arial;padding:12px}
 h1{text-align:center}h1 span{color:#22c55e}
@@ -18,41 +18,35 @@ button.blue{background:#3b82f6;color:#fff}button.orange{background:#f59e0b}
 </head>
 <body>
 <h1>🤖 Bikrant <span>AI</span></h1>
-<p class="small">KPDH BIKRANT AI | Physics Engine V1.0 | SCI-02 | 300 Data</p>
-<p style="text-align:center"><span class="chip">📕 Math 50</span><span class="chip">🔬 Science 50</span><span class="chip">🕉️ Veda 50</span><span class="chip">📖 Odia 50</span><span class="chip">🏛️ History 50</span><span class="chip">🔤 English 50</span><span class="chip">⚡ Physics Engine</span></p>
-
+<p class="small">KPDH BIKRANT AI | Physics Engine V1.1 FIXED | SCI-02 | 300 Data</p>
+<p style="text-align:center"><span class="chip">📕 Math 50</span><span class="chip">🔬 Science 50</span><span class="chip">🕉️ Veda 50</span><span class="chip">📖 Odia 50</span><span class="chip">🏛️ History 50</span><span class="chip">🔤 English 50</span><span class="chip">⚡ Physics Fixed</span></p>
 <div class="card">
 <h3>💬 Integrated Ask Karo</h3>
-<textarea id="q" rows="2" placeholder="Lekho... force 5 10 / motion 0 10 5 / ke 2 10 / pe 2 10 / 54 x 45 / Gayatri Mantra"></textarea>
+<textarea id="q" rows="2" placeholder="Lekho... force 10 20 / motion 0 10 5 / ke 5 20 / pe 2 10 / velocity 100 5"></textarea>
 <button onclick="go()">✨ Integrated Ask Karo</button>
 <button class="blue" onclick="googleSearch()">🔍 Google Re Khojo</button>
 <div id="answer">Uttara ethire asiba...</div>
-<div style="display:flex;gap:8px">
-<button class="orange" style="flex:1" onclick="teach()">👎 Bhul</button>
-<button style="flex:1" onclick="correct()">👍 Thik</button>
+<div style="display:flex;gap:8px"><button class="orange" style="flex:1" onclick="teach()">👎 Bhul</button><button style="flex:1" onclick="correct()">👍 Thik</button></div>
 </div>
-</div>
-
 <div class="card">
 <h3>⚡ Physics Engine - Test Buttons</h3>
-<button class="blue" onclick="quick('force 5 10')">Force: 5kg x 10</button>
+<button class="blue" onclick="quick('force 10 20')">Force: 10 x 20 = 200 N</button>
 <button class="blue" onclick="quick('motion 0 10 5')">Motion: u=0 a=10 t=5</button>
-<button class="blue" onclick="quick('ke 2 10')">Kinetic Energy: m=2 v=10</button>
-<button class="blue" onclick="quick('pe 2 10')">Potential Energy: m=2 h=10</button>
+<button class="blue" onclick="quick('ke 5 20')">KE: m=5 v=20</button>
+<button class="blue" onclick="quick('pe 5 10')">PE: m=5 h=10</button>
+<button class="blue" onclick="quick('weight 10')">Weight: m=10</button>
+<button class="blue" onclick="quick('work 50 10')">Work: F=50 s=10</button>
 <button class="blue" onclick="quick('power 100 5')">Power: W=100 t=5</button>
+<button class="blue" onclick="quick('momentum 5 10')">Momentum: m=5 v=10</button>
+<button class="blue" onclick="quick('velocity 100 5')">Velocity: d=100 t=5</button>
 </div>
-
 <div class="card">
 <h3>🧠 Bikrant ku Sikhao</h3>
-<input id="tq" placeholder="Prasna">
-<input id="ta" placeholder="Uttara" style="margin-top:8px">
-<button class="blue" onclick="saveTeach()">💾 Sikhao</button>
+<input id="tq" placeholder="Prasna"><input id="ta" placeholder="Uttara" style="margin-top:8px"><button class="blue" onclick="saveTeach()">💾 Sikhao</button>
 </div>
-<p class="small">© Karunakar Hazra | KPDH Research | Physics Intelligence Engine V1.0</p>
-
+<p class="small">© Karunakar Hazra | KPDH Research | Physics Intelligence Engine V1.1</p>
 <script>
 let learned = JSON.parse(localStorage.getItem('bikrant_learned')||'[]');
-// ===== KPDH PHYSICS ENGINE V1.0 - SCI-02 =====
 function phyMotion(u,a,t){return {v:u+a*t, s:u*t+0.5*a*t*t}}
 function phyForce(m,a){return m*a}
 function phyWeight(m){return m*9.80665}
@@ -61,7 +55,6 @@ function phyPower(w,t){return t<=0?0:w/t}
 function phyMomentum(m,v){return m*v}
 function phyKE(m,v){return 0.5*m*v*v}
 function phyPE(m,h){return m*9.80665*h}
-
 const DB = {
 math:{name:"📕 Math",items:[["Joga","a+b"],["Biyoga","a-b"],["Guna","a*b"],["Bhaga","a/b"],["Percentage","Part/Total x 100"],["Profit","Bika-Kina"],["Loss","Kina-Bika"],["Average","Total/Sankhya"],["Area Square","Side x Side"],["Area Rectangle","L x B"],["Area Triangle","1/2 x Base x Height"],["Area Circle","pi r2"],["Perimeter Square","4 x Side"],["Perimeter Rectangle","2(L+B)"],["Perimeter Circle","2 pi r"],["Volume Cube","Side3"],["Volume Cuboid","L x B x H"],["Speed","Distance/Time"],["Distance","Speed x Time"],["Time","Distance/Speed"],["Simple Interest","P x R x T /100"],["Compound Interest","P(1+R/100)^T"],["Algebra 1","(a+b)2=a2+2ab+b2"],["Algebra 2","(a-b)2=a2-2ab+b2"],["Algebra 3","a2-b2=(a+b)(a-b)"],["Algebra 4","(a+b)3=a3+3a2b+3ab2+b3"],["Quadratic","[-b +- sqrt(b2-4ac)]/2a"],["Linear","ax+b=0, x=-b/a"],["Derivative x^n","n x^(n-1)"],["Derivative sin","cos x"],["Derivative cos","-sin x"],["Derivative tan","sec2 x"],["Integration x^n","x^(n+1)/(n+1)+C"],["Integration sin","-cos x +C"],["Integration cos","sin x +C"],["Limit sinx/x","1"],["Sin2+Cos2","1"],["Tan","sin/cos"],["Cot","cos/sin"],["Sec","1/cos"],["Cosec","1/sin"],["HCF","Sabu Sankhya ku bhag kara sankhya"],["LCM","Sabu sankhya ra gunaka"],["Prime","1 au nija chhada bhag hueni"],["Even","2 re bhag hue"],["Odd","2 re bhag hueni"],["Fraction","Upare Laba, Tale Hara"],["Decimal","Dasamika"],["Ratio","Tulana"],["Proportion","Dui Ratio samana"],["Square 1-10","1,4,9,16,25,36,49,64,81,100"]]},
 science:{name:"🔬 Science",items:[["Force","F=m x a"],["Velocity","v=d/t"],["Acceleration","a=v/t"],["Energy","E=mc2"],["Gravity","g=9.8 m/s2"],["Light Speed","3 x 10^8 m/s"],["Sound Speed","343 m/s"],["Oxygen","O2"],["Hydrogen","H2"],["Water","H2O"],["Carbon Dioxide","CO2"],["Photosynthesis","CO2+H2O+Aloka=Glucose+O2"],["Newton 1","Bastu sthira rahe"],["Newton 2","F=m x a"],["Newton 3","Prati kriya ra pratikriya"],["Ohm Law","V=I x R"],["Power","P=V x I"],["Work","W=F x d"],["Pressure","P=F/A"],["Density","Mass/Volume"],["Acid pH","pH < 7"],["Base pH","pH > 7"],["Neutral pH","pH=7"],["Atom","Padartha ra khudra kana"],["Molecule","2+ Atom misiki"],["Cell","Jiba ra ekaka"],["DNA","Bansagata suchana"],["Blood","Rakta - Lal"],["Heart","Hrudaya rakta pump kare"],["Brain","Mastiska - buddhi"],["Lungs","Fusfusa - sas deba"],["Bone","Hada - 206 ta"],["Muscle","Mansa pesi"],["Plant","Gachha"],["Animal","Prani"],["Earth","Pruthibi"],["Moon","Chandra"],["Sun","Surya - Tara"],["Solar System","8 Graha"],["Mercury","Budha - sabuthu chhota"],["Venus","Sukra - sabuthu garam"],["Mars","Mangala - Lal Graha"],["Jupiter","Brihaspati - sabuthu bada"],["Saturn","Sani - Ballaya achhi"],["Uranus","Aruna"],["Neptune","Baruna"],["Rain","Barsa - jalachakra"],["Wind","Pabana"],["Electricity","Bidut"],["Magnet","North-South pole"]]},
@@ -74,31 +67,23 @@ function quick(t){document.getElementById('q').value=t;go();}
 function go(){
 let qRaw=document.getElementById('q').value.trim();
 if(!qRaw) return;
-let q=qRaw.toLowerCase();
+let q=qRaw.toLowerCase().trim();
 let nums=q.match(/-?\d+\.?\d*/g)||[];
 let n=nums.map(Number);
-// --- PHYSICS ENGINE ---
-if(q.includes('force') && n.length>=2){let r=phyForce(n[0],n[1]);document.getElementById('answer').innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: F = m x a\n= ${n[0]} x ${n[1]}\n✅ Final Output: ${r} N`;return;}
-if(q.includes('motion') && n.length>=3){let r=phyMotion(n[0],n[1],n[2]);document.getElementById('answer').innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: v=u+at , s=ut+1/2at²\nu=${n[0]}, a=${n[1]}, t=${n[2]}\n✅ Final Output: v=${r.v} m/s, s=${r.s} m`;return;}
-if((q.includes('kinetic')||q.includes('ke')) && n.length>=2){let r=phyKE(n[0],n[1]);document.getElementById('answer').innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: KE = 1/2 mv² = 0.5 x ${n[0]} x ${n[1]}²\n✅ Final Output: ${r} Joule`;return;}
-if((q.includes('potential')||q.includes('pe')) && n.length>=2){let r=phyPE(n[0],n[1]);document.getElementById('answer').innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: PE = mgh = ${n[0]} x 9.80665 x ${n[1]}\n✅ Final Output: ${r.toFixed(2)} Joule`;return;}
-if(q.includes('weight') && n.length>=1){let r=phyWeight(n[0]);document.getElementById('answer').innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: W = m x g\n✅ Final Output: ${r.toFixed(2)} N`;return;}
-if(q.includes('work') && n.length>=2){let r=phyWork(n[0],n[1]);document.getElementById('answer').innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: W = F x s\n✅ Final Output: ${r} Joule`;return;}
-if(q.includes('power') && n.length>=2){let r=phyPower(n[0],n[1]);document.getElementById('answer').innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: P = W / t\n✅ Final Output: ${r} Watt`;return;}
-if(q.includes('momentum') && n.length>=2){let r=phyMomentum(n[0],n[1]);document.getElementById('answer').innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: p = m x v\n✅ Final Output: ${r} kg m/s`;return;}
+let out=document.getElementById('answer');
+// --- PHYSICS ENGINE V1.1 FIXED - startsWith use kali ---
+if(q.startsWith('force') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: F = m x a\n= ${n[0]} x ${n[1]}\n✅ Final Output: ${phyForce(n[0],n[1])} N`;return;}
+if(q.startsWith('motion') && n.length>=3){let r=phyMotion(n[0],n[1],n[2]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: v=u+at , s=ut+1/2at²\nu=${n[0]}, a=${n[1]}, t=${n[2]}\n✅ Final Output: v=${r.v} m/s, s=${r.s} m`;return;}
+if((q.startsWith('kinetic')||q.startsWith('ke ')) && n.length>=2){let r=phyKE(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: KE = 1/2 mv² = 0.5 x ${n[0]} x ${n[1]}²\n✅ Final Output: ${r} Joule`;return;}
+if((q.startsWith('potential')||q.startsWith('pe ')) && n.length>=2){let r=phyPE(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: PE = mgh = ${n[0]} x 9.80665 x ${n[1]}\n✅ Final Output: ${r.toFixed(2)} Joule`;return;}
+if(q.startsWith('weight') && n.length>=1){let r=phyWeight(n[0]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: W = m x g\n✅ Final Output: ${r.toFixed(2)} N`;return;}
+if(q.startsWith('work') && n.length>=2){let r=phyWork(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: W = F x s\n✅ Final Output: ${r} Joule`;return;}
+if(q.startsWith('power') && n.length>=2){let r=phyPower(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: P = W / t\n✅ Final Output: ${r} Watt`;return;}
+if(q.startsWith('momentum') && n.length>=2){let r=phyMomentum(n[0],n[1]);out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: p = m x v\n✅ Final Output: ${r} kg m/s`;return;}
+if(q.startsWith('velocity') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: v = d / t = ${n[0]} / ${n[1]}\n✅ Final Output: ${(n[0]/n[1]).toFixed(2)} m/s`;return;}
+if(q.startsWith('speed') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: Speed = Distance / Time\n✅ Final Output: ${(n[0]/n[1]).toFixed(2)} m/s`;return;}
+if(q.startsWith('acceleration') && n.length>=2){out.innerHTML=`⚡ Reasoning: PHYSICS ENGINE SCI-02\nFormula: a = v / t\n✅ Final Output: ${(n[0]/n[1]).toFixed(2)} m/s²`;return;}
 // --- NORMAL MATH ---
-let clean=q.replace(/×/g,'*').replace(/÷/g,'/').replace(/x/g,'*');
+let clean=q.replace(/×/g,'*').replace(/÷/g,'/');
 let m=clean.match(/(\d+\.?\d*)\s*([\+\-\*\/])\s*(\d+\.?\d*)/);
-if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),op=m[2];let r=op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:a/b;document.getElementById('answer').innerHTML=`🧠 Reasoning: MATHEMATICS\n✅ Final Output: ${a} ${op} ${b} = ${r}`;return;}
-let lf=learned.find(k=>q.includes(k.q.toLowerCase()));
-if(lf){document.getElementById('answer').innerHTML=`🧠 Reasoning: LEARNED\n✅ Final Output: ${lf.a}`;return;}
-for(let key in DB){for(let it of DB[key].items){if(q.includes(it[0].toLowerCase())){document.getElementById('answer').innerHTML=`🧠 Reasoning: ${DB[key].name}\n✅ Final Output: ${it[1]}`;return;}}}
-document.getElementById('answer').innerHTML=`🧠 Reasoning: GENERAL\n❓ Mu janini. Google Button Daba ki Tale Sikhau!`;
-}
-function googleSearch(){let q=document.getElementById('q').value.trim();if(!q) return alert('Prathame kichhi lekho!');window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');}
-function teach(){document.getElementById('tq').value=document.getElementById('q').value;}
-function correct(){alert('Dhanyabad! Bikrant sikhigala!');}
-function saveTeach(){let qq=document.getElementById('tq').value.trim(),aa=document.getElementById('ta').value.trim();if(!qq||!aa) return alert('Dita jaka deo!');learned.push({q:qq,a:aa});localStorage.setItem('bikrant_learned',JSON.stringify(learned));alert('Sikhigala!');document.getElementById('tq').value='';document.getElementById('ta').value='';}
-</script>
-</body>
-</html>
+if(m && !q.startsWith('force') && !q.startsWith('motion')){let a=parseFloat(m[1]),b=parseFloat(m
