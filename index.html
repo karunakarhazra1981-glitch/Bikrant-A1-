@@ -18,38 +18,35 @@ button.blue{background:#3b82f6;color:#fff}button.orange{background:#f59e0b}
 <body>
 <h1>🤖 Bikrant <span>AI</span></h1>
 <p class="small">Odia • English • Veda • Math • Science — Sikhiba Engine</p>
-
 <div class="card">
 <h3>📸 Screenshot ru Data Nio</h3>
 <input type="file" id="imgInput" accept="image/*">
 <button class="blue" onclick="readImage()">📷 Image Ru Text Bahara Karo</button>
 <div id="ocrOut" class="small"></div>
 </div>
-
 <div class="card">
 <h3>💬 Integrated Ask Karo</h3>
 <textarea id="q" rows="2" placeholder="Pacharo... jemiti 54 x 45, Algebra, Derivative"></textarea>
 <button onclick="go()">✨ Integrated Ask Karo</button>
+<button class="blue" onclick="googleSearch()">🔍 Google Re Khojo</button>
 <div id="answer">Uttara ethire asiba...</div>
 <div style="display:flex;gap:8px">
 <button class="orange" style="flex:1" onclick="teach()">👎 Bhul</button>
 <button style="flex:1" onclick="correct()">👍 Thik</button>
 </div>
 </div>
-
 <div class="card">
 <h3>🧠 Bikrant ku Sikhao - Learning Engine</h3>
 <input id="tq" placeholder="Prasna">
 <input id="ta" placeholder="Uttara" style="margin-top:8px">
 <button class="blue" onclick="saveTeach()">💾 Sikhao</button>
 </div>
-
 <script>
 let learned = JSON.parse(localStorage.getItem('bikrant_learned')||'[]');
 const DB = {
   math:{name:"📕 Math",items:[["Guna","a x b = Guna fala"],["Bhaga","a / b = Bhaga fala"],["Joga","a + b = Joga fala"],["Biyoga","a - b = Biyoga fala"],["Algebra","Algebra: (a+b)² = a² + 2ab + b² | (a-b)² = a² - 2ab + b² | a²-b² = (a+b)(a-b)"],["Linear","ax + b = 0 → x = -b/a"],["Quadratic","ax²+bx+c=0 → x = [-b ± √(b²-4ac)] / 2a"],["Derivative","d/dx (xⁿ) = n·xⁿ⁻¹ | d/dx (sin x)=cos x | d/dx (cos x)=-sin x"],["Integration","∫ xⁿ dx = xⁿ⁺¹/(n+1) + C | ∫ sin x dx = -cos x + C"],["Calculus","Calculus = Derivative + Integration | Derivative = Rate of Change, Integration = Area"],["Limit","lim x→0 (sin x / x) = 1"],["Trigonometry","sin²θ + cos²θ = 1"]]},
-  science:{name:"🔬 Science",items:[["Force","Force: F = m x a"],["Velocity","Velocity: v = d / t"],["Energy","Energy: E = m c^2"],["Gravity","Gravity: g = 9.8 m/s²"]]},
-  veda:{name:"🕉️ Veda",items:[["Rig Veda","Rig Veda sabuthu puruna veda"]]},
+  science:{name:"🔬 Science",items:[["Force","Force: F = m x a"],["Velocity","Velocity: v = d / t"],["Energy","Energy: E = m c^2"],["Gravity","Gravity: g = 9.8 m/s²"],["Light","Light speed: 3 x 10^8 m/s"],["Oxygen","Oxygen: O2, jiban paain darkar"],["Photosynthesis","Photosynthesis: CO2 + H2O + Surya Aloka = Glucose + O2"]]},
+  veda:{name:"🕉️ Veda",items:[["Rig Veda","Rig Veda sabuthu puruna veda, 1028 sukta"],["Yajur Veda","Yajur Veda karma kandara veda"],["Sama Veda","Sama Veda gana ra veda"],["Atharva Veda","Atharva Veda chikitsa au jadu ra veda"],["Upanishad","Upanishad = Vedanta, Atma au Brahma bisayare"]]},
   odia:{name:"📖 Odia",items:[["Odia Bhasa","Odia Odisha ra matrubhasa"]]},
   history:{name:"🏛️ History",items:[["Konark","Konark Surya Mandira Odisha re"]]},
   english:{name:"🔤 English",items:[["Noun","Noun = Naam"]]},
@@ -57,12 +54,10 @@ const DB = {
   space:{name:"🚀 Space",items:[["Chandra","Chandra Pruthibi ra upagraha"]]},
   body:{name:"🧠 Body",items:[["Hrudaya","Hrudaya rakta pump kare"]]}
 };
-
 function go(){
   let qRaw = document.getElementById('q').value.trim();
   if(!qRaw) return;
   let q = qRaw.toLowerCase();
-  // 1. MATH FIX - Sabuthu Agaru
   let clean = q.replace(/×/g,'*').replace(/÷/g,'/').replace(/x/g,'*');
   let m = clean.match(/(\d+\.?\d*)\s*([\+\-\*\/])\s*(\d+\.?\d*)/);
   if(m){
@@ -71,10 +66,8 @@ function go(){
     document.getElementById('answer').innerHTML = `🧠 Reasoning: MATHEMATICS (Calculator)\n✅ Final Output: ${a} ${op} ${b} = ${r}`;
     return;
   }
-  // 2. Learned
   let lf = learned.find(k=> q.includes(k.q.toLowerCase()));
   if(lf){ document.getElementById('answer').innerHTML = `🧠 Reasoning: LEARNED\n✅ Final Output: ${lf.a}`; return; }
-  // 3. Knowledge - word match
   for(let key in DB){
     for(let it of DB[key].items){
       if(q.includes(it[0].toLowerCase())){
@@ -83,7 +76,12 @@ function go(){
       }
     }
   }
-  document.getElementById('answer').innerHTML = `🧠 Reasoning: GENERAL\n❓ Mu janini. Tale Bikrant ku Sikhao re sikhau!`;
+  document.getElementById('answer').innerHTML = `🧠 Reasoning: GENERAL\n❓ Mu janini. Google Button Daba ki Tale Sikhau!`;
+}
+function googleSearch(){
+  let q = document.getElementById('q').value.trim();
+  if(!q) return alert('Prathame kichhi lekho!');
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
 }
 function teach(){ document.getElementById('tq').value = document.getElementById('q').value; }
 function correct(){ alert('Dhanyabad! Bikrant sikhigala!'); }
