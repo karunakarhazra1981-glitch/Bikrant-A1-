@@ -17,7 +17,7 @@ button.blue{background:#3b82f6;color:#fff}button.orange{background:#f59e0b}
 </head>
 <body>
 <h1>🤖 Bikrant <span>AI</span></h1>
-<p class="small">Odia • English • Veda • Math • Science — Sikhiba Engine</p>
+<p class="small">Odia • English • Veda • Math • Science - 300 Data</p>
 <div class="card">
 <h3>📸 Screenshot ru Data Nio</h3>
 <input type="file" id="imgInput" accept="image/*">
@@ -26,7 +26,7 @@ button.blue{background:#3b82f6;color:#fff}button.orange{background:#f59e0b}
 </div>
 <div class="card">
 <h3>💬 Integrated Ask Karo</h3>
-<textarea id="q" rows="2" placeholder="Pacharo... jemiti 54 x 45, Algebra, Derivative"></textarea>
+<textarea id="q" rows="2" placeholder="Pacharo... jemiti 54 x 45, Gayatri Mantra, Photosynthesis"></textarea>
 <button onclick="go()">✨ Integrated Ask Karo</button>
 <button class="blue" onclick="googleSearch()">🔍 Google Re Khojo</button>
 <div id="answer">Uttara ethire asiba...</div>
@@ -36,7 +36,7 @@ button.blue{background:#3b82f6;color:#fff}button.orange{background:#f59e0b}
 </div>
 </div>
 <div class="card">
-<h3>🧠 Bikrant ku Sikhao - Learning Engine</h3>
+<h3>🧠 Bikrant ku Sikhao</h3>
 <input id="tq" placeholder="Prasna">
 <input id="ta" placeholder="Uttara" style="margin-top:8px">
 <button class="blue" onclick="saveTeach()">💾 Sikhao</button>
@@ -44,54 +44,30 @@ button.blue{background:#3b82f6;color:#fff}button.orange{background:#f59e0b}
 <script>
 let learned = JSON.parse(localStorage.getItem('bikrant_learned')||'[]');
 const DB = {
-  math:{name:"📕 Math",items:[["Guna","a x b = Guna fala"],["Bhaga","a / b = Bhaga fala"],["Joga","a + b = Joga fala"],["Biyoga","a - b = Biyoga fala"],["Algebra","Algebra: (a+b)² = a² + 2ab + b² | (a-b)² = a² - 2ab + b² | a²-b² = (a+b)(a-b)"],["Linear","ax + b = 0 → x = -b/a"],["Quadratic","ax²+bx+c=0 → x = [-b ± √(b²-4ac)] / 2a"],["Derivative","d/dx (xⁿ) = n·xⁿ⁻¹ | d/dx (sin x)=cos x | d/dx (cos x)=-sin x"],["Integration","∫ xⁿ dx = xⁿ⁺¹/(n+1) + C | ∫ sin x dx = -cos x + C"],["Calculus","Calculus = Derivative + Integration | Derivative = Rate of Change, Integration = Area"],["Limit","lim x→0 (sin x / x) = 1"],["Trigonometry","sin²θ + cos²θ = 1"]]},
-  science:{name:"🔬 Science",items:[["Force","Force: F = m x a"],["Velocity","Velocity: v = d / t"],["Energy","Energy: E = m c^2"],["Gravity","Gravity: g = 9.8 m/s²"],["Light","Light speed: 3 x 10^8 m/s"],["Oxygen","Oxygen: O2, jiban paain darkar"],["Photosynthesis","Photosynthesis: CO2 + H2O + Surya Aloka = Glucose + O2"]]},
-  veda:{name:"🕉️ Veda",items:[["Rig Veda","Rig Veda sabuthu puruna veda, 1028 sukta"],["Yajur Veda","Yajur Veda karma kandara veda"],["Sama Veda","Sama Veda gana ra veda"],["Atharva Veda","Atharva Veda chikitsa au jadu ra veda"],["Upanishad","Upanishad = Vedanta, Atma au Brahma bisayare"]]},
-  odia:{name:"📖 Odia",items:[["Odia Bhasa","Odia Odisha ra matrubhasa"]]},
-  history:{name:"🏛️ History",items:[["Konark","Konark Surya Mandira Odisha re"]]},
-  english:{name:"🔤 English",items:[["Noun","Noun = Naam"]]},
-  general:{name:"🌍 General",items:[["Pani","Pani ra formula H2O"]]},
-  space:{name:"🚀 Space",items:[["Chandra","Chandra Pruthibi ra upagraha"]]},
-  body:{name:"🧠 Body",items:[["Hrudaya","Hrudaya rakta pump kare"]]}
+math:{name:"📕 Math",items:[["Joga","a+b"],["Biyoga","a-b"],["Guna","a*b"],["Bhaga","a/b"],["Percentage","Part/Total x 100"],["Profit","Bika-Kina"],["Loss","Kina-Bika"],["Average","Total/Sankhya"],["Area Square","Side x Side"],["Area Rectangle","L x B"],["Area Triangle","1/2 x Base x Height"],["Area Circle","pi r2"],["Perimeter Square","4 x Side"],["Perimeter Rectangle","2(L+B)"],["Perimeter Circle","2 pi r"],["Volume Cube","Side3"],["Volume Cuboid","L x B x H"],["Speed","Distance/Time"],["Distance","Speed x Time"],["Time","Distance/Speed"],["Simple Interest","P x R x T /100"],["Compound Interest","P(1+R/100)^T"],["Algebra 1","(a+b)2=a2+2ab+b2"],["Algebra 2","(a-b)2=a2-2ab+b2"],["Algebra 3","a2-b2=(a+b)(a-b)"],["Algebra 4","(a+b)3=a3+3a2b+3ab2+b3"],["Quadratic","[-b +- sqrt(b2-4ac)]/2a"],["Linear","ax+b=0, x=-b/a"],["Derivative x^n","n x^(n-1)"],["Derivative sin","cos x"],["Derivative cos","-sin x"],["Derivative tan","sec2 x"],["Integration x^n","x^(n+1)/(n+1)+C"],["Integration sin","-cos x +C"],["Integration cos","sin x +C"],["Limit sinx/x","1"],["Sin2+Cos2","1"],["Tan","sin/cos"],["Cot","cos/sin"],["Sec","1/cos"],["Cosec","1/sin"],["HCF","Sabu Sankhya ku bhag kara sankhya"],["LCM","Sabu sankhya ra gunaka"],["Prime","1 au nija chhada bhag hueni"],["Even","2 re bhag hue"],["Odd","2 re bhag hueni"],["Fraction","Upare Laba, Tale Hara"],["Decimal","Dasamika"],["Ratio","Tulana"],["Proportion","Dui Ratio samana"],["Square 1-10","1,4,9,16,25,36,49,64,81,100"]]},
+science:{name:"🔬 Science",items:[["Force","F=m x a"],["Velocity","v=d/t"],["Acceleration","a=v/t"],["Energy","E=mc2"],["Gravity","g=9.8 m/s2"],["Light Speed","3 x 10^8 m/s"],["Sound Speed","343 m/s"],["Oxygen","O2"],["Hydrogen","H2"],["Water","H2O"],["Carbon Dioxide","CO2"],["Photosynthesis","CO2+H2O+Aloka=Glucose+O2"],["Newton 1","Bastu sthira rahe"],["Newton 2","F=m x a"],["Newton 3","Prati kriya ra pratikriya"],["Ohm Law","V=I x R"],["Power","P=V x I"],["Work","W=F x d"],["Pressure","P=F/A"],["Density","Mass/Volume"],["Acid pH","pH < 7"],["Base pH","pH > 7"],["Neutral pH","pH=7"],["Atom","Padartha ra khudra kana"],["Molecule","2+ Atom misiki"],["Cell","Jiba ra ekaka"],["DNA","Bansagata suchana"],["Blood","Rakta - Lal"],["Heart","Hrudaya rakta pump kare"],["Brain","Mastiska - buddhi"],["Lungs","Fusfusa - sas deba"],["Bone","Hada - 206 ta"],["Muscle","Mansa pesi"],["Plant","Gachha"],["Animal","Prani"],["Earth","Pruthibi"],["Moon","Chandra"],["Sun","Surya - Tara"],["Solar System","8 Graha"],["Mercury","Budha - sabuthu chhota"],["Venus","Sukra - sabuthu garam"],["Mars","Mangala - Lal Graha"],["Jupiter","Brihaspati - sabuthu bada"],["Saturn","Sani - Ballaya achhi"],["Uranus","Aruna"],["Neptune","Baruna"],["Rain","Barsa - jalachakra"],["Wind","Pabana"],["Electricity","Bidut"],["Magnet","North-South pole"]]},
+veda:{name:"🕉️ Veda",items:[["Rig Veda","1028 Sukta, 10 Mandala"],["Yajur Veda","Yajna bidhi"],["Sama Veda","Gana ra Veda"],["Atharva Veda","Chikitsa ra Veda"],["Veda Kete","4 ta Veda"],["Upanishad Kete","108 ta"],["Gita Adhyaya","18 Adhyaya, 700 Sloka"],["Gita Kahara","Krishna nka Upadesa"],["Ramayana Kahara","Valmiki"],["Ramayana Sloka","24000 Sloka"],["Mahabharata Kahara","Vyasa"],["Mahabharata Sloka","1 Lakh Sloka"],["Om","A+U+M"],["Gayatri Mantra","Om Bhur Bhuvah Swah"],["Mahamrityunjaya","Om Tryambakam Yajamahe"],["Brahma","Srusti karta"],["Vishnu","Palana karta"],["Mahesh","Sanhara karta"],["Saraswati","Bidya ra Devi"],["Lakshmi","Dhana ra Devi"],["Durga","Sakti ra Devi"],["Ganesh","Bidya au Bighna nasa"],["Hanuman","Bala au Bhakti"],["Shiva","Mahadev"],["Krishna","Vishnu nka 8ma Avatar"],["Rama","Vishnu nka 7ma Avatar"],["Veda Artha","Gyana"],["Vedanta","Veda ra sesa bhaga"],["Yoga","Man au Sarira ra milana"],["Ayurveda","Jibana ra bigyana"],["Dharma","Kartabya"],["Karma","Kama"],["Moksha","Mukti"],["Atma","Jiba ra atma"],["Brahman","Param Atma"],["Ahimsa","Hinsa karibani"],["Satya","Sacha kahiba"],["Yajna","Ahuti deba"],["Mantra","Pabitra sabda"],["Sloka","Sanskrit pada"],["Puran Kete","18 ta Purana"],["Veda Bhasa","Sanskrit"],["Guru","Guru bina gyana nahin"],["Sishya","Sikhiba loka"],["Tapasya","Sadhana"],["Dhyana","Dhyana kariba"],["Puja","Iswara puja"],["Yatra","Tirtha jatra"],["Kashi","Biswanath Mandira"],["Puri","Jagannath Dham"],["Ganga","Pabitra nadi"]]},
+odia:{name:"📖 Odia",items:[["Odia Bhasa","Odisha ra Matrubhasa"],["Odia Dibasa","1 April"],["Utkal Dibasa","1 April 1936"],["Fakir Mohan","Upanyasa ra Janaka"],["Chhamana Atha Guntha","Fakir Mohan nka"],["Gopabandhu","Utkalmani"],["Madhusudan","Utkal Gouraba"],["Jayee Rajguru","Prathama Sangrami"],["Kabi Samrat","Upendra Bhanja"],["Upendra Bhanja","Baidehisa Bilasa"],["Gangadhar Meher","Kabi, Tapaswini"],["Mrutyunjay Rath","Kabi"],["Sarala Das","Mahabharata Odia re"],["Jagannath Das","Bhagabata Odia re"],["Atibadi","Jagannath Das"],["Konark","Surya Mandira"],["Puri Jagannath","Char Dham"],["Lingaraj","Bhubaneswar"],["Chilika","Sabuthu bada hrad"],["Mahanadi","Sabuthu bada nadi"],["Bhubaneswar","Odisha Capital"],["Cuttack","Puruna Capital"],["Rourkela","Steel City"],["Sambalpur","Hirakud"],["Hirakud","Sabuthu lamba bandha"],["Ratha Yatra","Puri - Asadha"],["Raja Parba","Jhia manka parba"],["Kumar Purnima","Laxmi Puja"],["Nuakhai","Nua khadya parba"],["Odissi","Shastriya Nrutya"],["Sambalpuri","Lok Nrutya"],["Pakhala","Odia khadya"],["Rasagola","Odisha ra - GI Tag"],["Chhena Poda","Odisha ra mitha"],["Dahi Bara","Cuttack prasidha"],["Odia Lipi","Brahmi ru asichi"],["Odia Byakarana","Byakarana"],["Swarabarna","A, Aa, I, Ee..."],["Byanjana","Ka, Kha, Ga..."],["Matra","Swara chinha"],["Sandhi","Dui sabda misiba"],["Samasa","Sabda joda"],["Paryayabachi","Samartha sabda"],["Biparita","Ulta artha"],["Odia Sahitya","Bahut dhani"],["Kalinga","Puruna Odisha ra nama"],["Kharavela","Kalinga Raja"],["Ashoka Kalinga","Kalinga Yuddha"],["Biju Patnaik","Purba Mukhyamantri"],["Odisha District","30 ta Jilla"]]},
+history:{name:"🏛️ History",items:[["Bharat Swadhin","15 Aug 1947"],["Gandhi Janma","2 Oct 1869"],["Gandhi Mrutyu","30 Jan 1948"],["Nehru","Prathama PM"],["Subhas Bose","Netaji, Azad Hind"],["Bhagat Singh","23 March 1931 Sahid"],["Rani Laxmibai","Jhansi Rani"],["Shivaji","Maratha Raja"],["Akbar","Mughal Raja - Mahan"],["Ashoka","Maurya Raja"],["Chandragupta","Maurya Pratisthata"],["Buddha","Gautam Buddha - 563 BC"],["Mahavira","Jain - 599 BC"],["Alexander","Sikandar - Bharat asithila"],["Kalinga Yuddha","261 BC Ashoka"],["Panipat 1","1526 Babur"],["Panipat 2","1556 Akbar"],["Panipat 3","1761"],["Sepoy Mutiny","1857"],["Jallianwala","13 April 1919"],["Dandi Yatra","1930 Gandhi"],["Quit India","1942"],["Odisha Alaga","1 April 1936"],["Kharavela","Kalinga Raja"],["Konark Baneile","Narasimha Deva"],["Jagannath Mandira","12th Century"],["Lingaraj Mandira","11th Century"],["British Asila","1600 East India"],["Plassey Yuddha","1757"],["Buxar Yuddha","1764"],["Taj Mahal","Shah Jahan - Agra"],["Red Fort","Delhi - Shah Jahan"],["Qutub Minar","Delhi"],["Hampi","Vijayanagara"],["Chola Raja","Dakshina Bharat"],["Chalukya","Karnataka"],["Pallava","Tamil Nadu"],["Mughal Pratistha","1526 Babur"],["Mughal Sesa","1857 Bahadur Shah"],["Sikh Guru 1","Guru Nanak"],["Guru Gobind","10ma Guru"],["Tipu Sultan","Mysore - Sher"],["Ranjit Singh","Punjab Raja"],["Laxman Sen","Bengal"],["Vikramaditya","Ujjain Raja"],["Harsha","Harshavardhana"],["Kanishka","Kushana Raja"],["Samudragupta","Gupta - Bharat Napoleon"],["Gupta Yuga","Golden Age"],["Harappa","Sindhu Sabhyata"]]},
+english:{name:"🔤 English",items:[["Noun","Naam - Ram, Book"],["Pronoun","Badalare - He, She, It"],["Verb","Kama - Go, Eat"],["Adjective","Guna - Good, Big"],["Adverb","Dhanga - Quickly"],["Preposition","Sthana - In, On, At"],["Conjunction","Joda - And, But"],["Interjection","Ashcharya - Oh!, Wow!"],["Tense Kete","3 ta - Past, Present, Future"],["Present Simple","I go"],["Past Simple","I went"],["Future Simple","I will go"],["Singular","Gote - Boy"],["Plural","Bahut - Boys"],["Opposite Good","Bad"],["Opposite Big","Small"],["Opposite Hot","Cold"],["Opposite Happy","Sad"],["Opposite Rich","Poor"],["Opposite Fast","Slow"],["Synonym Happy","Joyful"],["Synonym Big","Large"],["Synonym Fast","Quick"],["Synonym Smart","Clever"],["Apple Artha","Sebu"],["Book Artha","Bahi"],["Water Artha","Pani"],["Sun Artha","Surya"],["Moon Artha","Chandra"],["I Am","Mu achhi"],["You Are","Tume achha"],["He Is","Se achhi"],["We Are","Ame achhu"],["They Are","Semane achhanti"],["Good Morning","Subha Sakala"],["Thank You","Dhanyabad"],["Welcome","Swagata"],["Sorry","Dukkhita"],["Please","Dayakari"],["How Are You","Tume kemiti achha"],["What Is Your Name","Tuma nama kana"],["Where Are You","Tume kouthi"],["I Love You","Mu tuma ku bhala pae"],["Cat","Bilei"],["Dog","Kukura"],["Cow","Gai"],["Bird","Pakhi"],["Fish","Machha"],["Flower","Phula"],["Tree","Gachha"],["House","Ghara"]]}
 };
 function go(){
-  let qRaw = document.getElementById('q').value.trim();
-  if(!qRaw) return;
-  let q = qRaw.toLowerCase();
-  let clean = q.replace(/×/g,'*').replace(/÷/g,'/').replace(/x/g,'*');
-  let m = clean.match(/(\d+\.?\d*)\s*([\+\-\*\/])\s*(\d+\.?\d*)/);
-  if(m){
-    let a=parseFloat(m[1]), b=parseFloat(m[3]), op=m[2];
-    let r = op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:a/b;
-    document.getElementById('answer').innerHTML = `🧠 Reasoning: MATHEMATICS (Calculator)\n✅ Final Output: ${a} ${op} ${b} = ${r}`;
-    return;
-  }
-  let lf = learned.find(k=> q.includes(k.q.toLowerCase()));
-  if(lf){ document.getElementById('answer').innerHTML = `🧠 Reasoning: LEARNED\n✅ Final Output: ${lf.a}`; return; }
-  for(let key in DB){
-    for(let it of DB[key].items){
-      if(q.includes(it[0].toLowerCase())){
-        document.getElementById('answer').innerHTML = `🧠 Reasoning: ${DB[key].name}\n✅ Final Output: ${it[1]}`;
-        return;
-      }
-    }
-  }
-  document.getElementById('answer').innerHTML = `🧠 Reasoning: GENERAL\n❓ Mu janini. Google Button Daba ki Tale Sikhau!`;
+let qRaw=document.getElementById('q').value.trim();
+if(!qRaw) return;
+let q=qRaw.toLowerCase();
+let clean=q.replace(/×/g,'*').replace(/÷/g,'/').replace(/x/g,'*');
+let m=clean.match(/(\d+\.?\d*)\s*([\+\-\*\/])\s*(\d+\.?\d*)/);
+if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),op=m[2];let r=op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:a/b;document.getElementById('answer').innerHTML=`🧠 Reasoning: MATHEMATICS\n✅ Final Output: ${a} ${op} ${b} = ${r}`;return;}
+let lf=learned.find(k=>q.includes(k.q.toLowerCase()));
+if(lf){document.getElementById('answer').innerHTML=`🧠 Reasoning: LEARNED\n✅ Final Output: ${lf.a}`;return;}
+for(let key in DB){for(let it of DB[key].items){if(q.includes(it[0].toLowerCase())){document.getElementById('answer').innerHTML=`🧠 Reasoning: ${DB[key].name}\n✅ Final Output: ${it[1]}`;return;}}}
+document.getElementById('answer').innerHTML=`🧠 Reasoning: GENERAL\n❓ Mu janini. Google Button Daba ki Tale Sikhau!`;
 }
-function googleSearch(){
-  let q = document.getElementById('q').value.trim();
-  if(!q) return alert('Prathame kichhi lekho!');
-  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
-}
-function teach(){ document.getElementById('tq').value = document.getElementById('q').value; }
-function correct(){ alert('Dhanyabad! Bikrant sikhigala!'); }
-function saveTeach(){
-  let qq=document.getElementById('tq').value.trim(), aa=document.getElementById('ta').value.trim();
-  if(!qq||!aa) return alert('Dita jaka deo!');
-  learned.push({q:qq,a:aa}); localStorage.setItem('bikrant_learned',JSON.stringify(learned));
-  alert('Sikhigala!'); document.getElementById('tq').value=''; document.getElementById('ta').value='';
-}
-function readImage(){ document.getElementById('ocrOut').innerText='Image upload heigala. Ebe question type kara!'; }
+function googleSearch(){let q=document.getElementById('q').value.trim();if(!q) return alert('Prathame kichhi lekho!');window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');}
+function teach(){document.getElementById('tq').value=document.getElementById('q').value;}
+function correct(){alert('Dhanyabad! Bikrant sikhigala!');}
+function saveTeach(){let qq=document.getElementById('tq').value.trim(),aa=document.getElementById('ta').value.trim();if(!qq||!aa) return alert('Dita jaka deo!');learned.push({q:qq,a:aa});localStorage.setItem('bikrant_learned',JSON.stringify(learned));alert('Sikhigala!');document.getElementById('tq').value='';document.getElementById('ta').value='';}
+function readImage(){document.getElementById('ocrOut').innerText='Image upload heigala. Ebe question type kara!';}
 </script>
 </body>
 </html>
