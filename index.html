@@ -1,71 +1,40 @@
-<!-- EXAM MODE -->
-<div class="card">
-<h3>📚 EXAM MODE - Class 9-10</h3>
-<p id="timer">⏰ Time: 10:00</p>
-<p id="qText">Start Daba - Prashna Asiba!</p>
-<input id="examAns" placeholder="Uttara Lekho...">
-<button onclick="checkExam()">✅ Check Karo</button>
-<button onclick="startExam()">▶️ Exam Start</button>
-<p id="examResult"></p>
-</div>
-
-<!-- PHOTO RU MATH -->
-<div class="card">
-<h3>📸 PHOTO RU MATH</h3>
-<input type="file" id="photo" accept="image/*" onchange="photoMath(this)">
-<p class="small">Math ra Photo Uthao - Bikrant Padhhiba!</p>
-<div id="photoResult">Photo Uthaila Pare Ethire Asiba...</div>
-<img id="preview" style="width:100%;border-radius:10px;display:none">
-</div>
-
 <script>
-// ===== EXAM ENGINE =====
-let examQs = [
-{q:"45*67 = ?", a:3015},
-{q:"2x+56=67, x=?", a:5.5},
-{q:"X²=4, x=?", a:2},
-{q:"Pythagoras: 3,4,? -> ?", a:5},
-{q:"Heron: 3,4,5 Area=?", a:6},
-{q:"sin 30 = ?", a:0.5},
-{q:"Force: m=10, a=20, F=?", a:200},
-{q:"(a+b)² = ?", a:"a²+2ab+b²"},
-{q:"√2 = ?", a:1.414},
-{q:"Thales: AD/DB = ?", a:"AE/EC"}
-];
-let exIdx=0, exScore=0, exTime=600;
-function startExam(){
-  exIdx=0; exScore=0;
-  showQ();
-  setInterval(()=>{
-    exTime--; let m=Math.floor(exTime/60), s=exTime%60;
-    document.getElementById('timer').innerText=`⏰ Time: ${m}:${s<10?'0':''}${s}`;
-    if(exTime<=0) finishExam();
-  },1000);
+// ===== V17 - CLASS 9-10 LOGIC + THEOREM =====
+const THEOREM_9_10 = {
+"pythagoras": "📐 PYTHAGORAS (Class 10)\nTheorem: Samakona Tribhuja re - a² + b² = c²\nUdaharan: 3,4,5 -> 3²+4²=9+16=25=5² ✅",
+"thales": "📐 THALES / BPT (Class 10)\nTheorem: AD/DB = AE/EC\nJodi DE || BC, Tahale AD/DB = AE/EC",
+"heron": "📐 HERON (Class 9)\nFormula: s=(a+b+c)/2\nArea = √[s(s-a)(s-b)(s-c)]\nUdaharan: 3,4,5 -> s=6, Area=6",
+"circle tangent": "📐 CIRCLE TANGENT (Class 10)\nTheorem: Tangent ⟂ Radius\nMane Tangent au Radius 90° re Milibe!",
+"trig identity": "📐 TRIG IDENTITY (Class 10)\n1. sin²θ + cos²θ = 1\n2. sec²θ - tan²θ = 1\n3. cosec²θ - cot²θ = 1",
+"real number": "📐 REAL NUMBER (Class 10)\n√2 Irrational - Kebe Sesha Hue Nahin\n√2 = 1.414...",
+"polynomial": "📐 POLYNOMIAL (Class 10)\nZero = -b/a\nJodi x²-5x+6, Zero = 2,3\nSum=5, Product=6",
+"triangle congruence": "📐 CONGRUENCE (Class 9)\nSSS, SAS, ASA, AAS, RHS\nDita Tribhuja Samana Hele Sabu Samana!",
+"mid point": "📐 MID-POINT (Class 9)\nTribhuja ra 2 Bahu ra Madhya Bindu ku Misheile, Seta 3rd Bahu ku Parallel au Adha Heba!",
+"euclid": "📐 EUCLID (Class 9)\n1. 2 Point re Gote Line\n2. Line ku 2 Pata Badheiba Hue\n3. Sabu Right Angle Samana",
+"logic and": "🧠 LOGIC - AND\nTrue AND True = True\nBaki Sabu = False",
+"logic or": "🧠 LOGIC - OR\nFalse OR False = False\nBaki Sabu = True",
+"logic not": "🧠 LOGIC - NOT\nNOT True = False\nNOT False = True",
+"logic if then": "🧠 LOGIC - IF THEN\nJodi Barsha Hele, Tahale Rasta Oda Heba\nBarsha=True -> Rasta Oda=True"
+};
+function checkTheorem(q){
+  q=q.toLowerCase();
+  if(q.includes('pythagoras')) return THEOREM_9_10.pythagoras;
+  if(q.includes('thales')||q.includes('bpt')) return THEOREM_9_10.thales;
+  if(q.includes('heron')) return THEOREM_9_10.heron;
+  if(q.includes('tangent')) return THEOREM_9_10["circle tangent"];
+  if(q.includes('trig')&&q.includes('identity')) return THEOREM_9_10["trig identity"];
+  if(q.includes('real number')||q.includes('irrational')) return THEOREM_9_10["real number"];
+  if(q.includes('polynomial')||q.includes('zero')) return THEOREM_9_10.polynomial;
+  if(q.includes('congruence')||q.includes('sss')||q.includes('sas')) return THEOREM_9_10["triangle congruence"];
+  if(q.includes('mid point')||q.includes('mid-point')) return THEOREM_9_10["mid point"];
+  if(q.includes('euclid')) return THEOREM_9_10.euclid;
+  if(q.includes('logic')&&q.includes('and')) return THEOREM_9_10["logic and"];
+  if(q.includes('logic')&&q.includes('or')) return THEOREM_9_10["logic or"];
+  if(q.includes('logic')&&q.includes('not')) return THEOREM_9_10["logic not"];
+  if(q.includes('if then')||q.includes('logic')) return THEOREM_9_10["logic if then"];
+  return null;
 }
-function showQ(){
-  if(exIdx>=examQs.length){ finishExam(); return; }
-  document.getElementById('qText').innerText=`Q${exIdx+1}: ${examQs[exIdx].q}`;
-  document.getElementById('examAns').value='';
-}
-function checkExam(){
-  let ans=document.getElementById('examAns').value.trim();
-  let correct=examQs[exIdx].a.toString();
-  if(ans==correct){ exScore++; alert('✅ Thik! +1 Mark'); }
-  else{ alert(`❌ Bhul! Thik Uttara: ${correct}\nBikrant Sikhila - Aau Bhulibani!`); }
-  exIdx++; showQ();
-}
-function finishExam(){
-  document.getElementById('examResult').innerHTML=`🏆 EXAM SESHA!\nScore: ${exScore}/10\n${exScore>=8?'🥇 Topper!':exScore>=5?'🥈 Bholo!':'📚 Aau Practice Darkar!'}\n\nBikrant Kahuchhi: Bhul Prashna ku Aau Thare Dekho!`;
-}
-
-// ===== PHOTO RU MATH =====
-function photoMath(input){
-  let file=input.files[0]; if(!file) return;
-  let url=URL.createObjectURL(file);
-  let img=document.getElementById('preview');
-  img.src=url; img.style.display='block';
-  document.getElementById('photoResult').innerHTML=`📸 Photo Milila!\n\n🔍 Bikrant Padhhuchhi...\n\n👉 Ebe Tume Photo re Thiba Math ku Tale Lekho:\nJemiti Photo re 45*67 Achhi, Tale Lekho 45*67\n\n⚡ Nua Way: Photo + Lekha Misheile Bikrant 100% Thik Kahiba!\nGoogle / Backend Khola Achhi - Photo Data Sethire Jiba!`;
-  // Hybrid: Photo ku Google Lens / Backend re pathaiba paain ready
-  // Ebe Tume Lekhila Pare Bikrant Solve Kariba + Photo ru Sikhhiba!
-}
+// E Code ku Tuma V16 ra solveNow() ra Upara re Paste Karo!
+// Aau solveNow() bhitare, MEMORY pare e line add karo:
+// let th = checkTheorem(q); if(th){ out.innerHTML = th; return; }
 </script>
