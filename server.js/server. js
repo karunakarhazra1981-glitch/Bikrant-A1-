@@ -10,10 +10,18 @@ let history = [];
 let knowledge = [
   { q: "force", a: "Force: F = m x a" },
   { q: "velocity", a: "Velocity: v = d / t" },
-  { q: "energy", a: "Energy: E = m c^2" }
+  { q: "energy", a: "Energy: E = m c^2" },
+  { q: "gravity", a: "Gravity: g = 9.8 m/s²" },
+  { q: "algebra", a: "Algebra: (a+b)² = a² + 2ab + b² | (a-b)² = a² - 2ab + b² | a²-b² = (a+b)(a-b) | (a+b)³ = a³+3a²b+3ab²+b³" },
+  { q: "linear", a: "Linear: ax + b = 0 → x = -b/a" },
+  { q: "quadratic", a: "Quadratic: ax²+bx+c=0 → x = [-b ± √(b²-4ac)] / 2a" },
+  { q: "derivative", a: "Derivative: d/dx (xⁿ) = n·xⁿ⁻¹ | d/dx (sin x)=cos x | d/dx (cos x)=-sin x | d/dx (eˣ)=eˣ | d/dx (ln x)=1/x" },
+  { q: "integration", a: "Integration: ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C | ∫ sin x dx = -cos x + C | ∫ cos x dx = sin x + C | ∫ eˣ dx = eˣ + C | ∫ 1/x dx = ln x + C" },
+  { q: "calculus", a: "Calculus = Derivative + Integration | Derivative = Rate of Change, Integration = Area" },
+  { q: "limit", a: "Limit: lim x→0 (sin x / x) = 1" },
+  { q: "trigonometry", a: "Trigonometry: sin²θ + cos²θ = 1 | tanθ = sinθ/cosθ" }
 ];
 
-// MATH FIX - Sabuthu Agaru
 function calculateMath(q) {
   let clean = q.toLowerCase().replace(/×/g, '*').replace(/x/g, '*').replace(/÷/g, '/');
   let m = clean.match(/(\d+\.?\d*)\s*([\+\-\*\/])\s*(\d+\.?\d*)/);
@@ -30,37 +38,23 @@ app.get('/database', (req, res) => res.json({ learned, knowledge, history }));
 app.post('/ask', (req, res) => {
   let q = (req.body.q || req.body.question || "").toLowerCase().trim();
   let nums = q.match(/\d+\.?\d*/g) || [];
-
-  // 1. Prathame MATH - jadi 2 ta number + operator achhi
   let mathAns = calculateMath(q);
-  if (mathAns) {
-    history.push({ q, a: mathAns });
-    return res.json({ answer: mathAns, source: "Calculator" });
-  }
-
-  // 2. Tapa SIKHITHIBA Khojo
+  if (mathAns) { history.push({ q, a: mathAns }); return res.json({ answer: mathAns, source: "Calculator" }); }
   let foundLearned = learned.find(k => q.includes(k.q.toLowerCase()));
   if (foundLearned) return res.json({ answer: foundLearned.a, source: "Learned" });
-
-  // 3. Tapa KNOWLEDGE Khojo - Kevala jadi word mile
   let found = knowledge.find(k => q.includes(k.q));
   if (found) return res.json({ answer: found.a, source: "Knowledge" });
-
-  // 4. Force - Kevala jadi 'force' lekha thiba
   if (q.includes('force') && nums.length >= 2) {
     let f = parseFloat(nums[0]) * parseFloat(nums[1]);
     return res.json({ answer: `Force: F = m x a = ${nums[0]} x ${nums[1]} = ${f} N`, source: "Physics" });
   }
-
   history.push({ q, a: "Not found" });
   res.json({ answer: "Mu janini. Mate sikhau!", source: "None" });
 });
 
 app.post('/teach', (req, res) => {
   let { question, answer, q, a } = req.body;
-  let qq = (question || q || "").toLowerCase();
-  let aa = answer || a || "";
-  learned.push({ q: qq, a: aa });
+  learned.push({ q: (question || q || "").toLowerCase(), a: answer || a || "" });
   res.json({ success: true, message: "Sikhigali!" });
 });
 
