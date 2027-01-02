@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bikrant AI - V12 FIXED</title>
+<title>Bikrant AI - V13 FIXED</title>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
 body{background:#0b1220;color:#fff;font-family:Arial;padding:12px}
@@ -21,11 +21,11 @@ img{width:100%;border-radius:10px;margin-top:10px}
 </head>
 <body>
 <h1>🤖 Bikrant <span>AI</span></h1>
-<p class="small">KPDH BIKRANT AI | V12 FIXED | Backend Wait Bug + Veda Search Bug Fixed</p>
-<p style="text-align:center"><span class="chip">📐 Math</span><span class="chip">⚡ Physics</span><span class="chip">📐 Construction</span><span class="chip">📸 Screenshot</span><span class="chip">🕉️ Veda</span><span class="chip">🐍 Backend</span></p>
+<p class="small">KPDH BIKRANT AI | V13 FIXED | X²+C + Backend + Veda Fixed</p>
+<p style="text-align:center"><span class="chip">📐 Math</span><span class="chip">⚡ Physics</span><span class="chip">📐 Construction</span><span class="chip">📸 Screenshot</span><span class="chip">🕉️ Veda</span></p>
 <div class="card">
 <h3>💬 Sabu Prasna Lekho</h3>
-<textarea id="q" rows="2" placeholder="Lekho... 45*67 / Veda / 2x+56=67 / X^2=4 / X^4=16 / bisect angle / force 10 20 / Rigveda kana"></textarea>
+<textarea id="q" rows="2" placeholder="Lekho... X^2 +5=67 / 45*67 / Veda / 2x+56=67 / X^2=4 / X^4=16 / bisect angle / force 10 20"></textarea>
 <button onclick="goWithBackend()">✨ Integrated Ask Karo</button>
 <button class="blue" onclick="googleSearch()">🔍 Google Re Khojo</button>
 <div id="answer">Uttara ethire asiba...</div>
@@ -40,6 +40,8 @@ img{width:100%;border-radius:10px;margin-top:10px}
 </div>
 <div class="card">
 <h3>📐 MATH ENGINE</h3>
+<button class="purple" onclick="quick('X^2 +5=67')">X²+5=67 NEW!</button>
+<button class="purple" onclick="quick('X^2 +5=30')">X²+5=30</button>
 <button class="purple" onclick="quick('45*67')">45*67 = 3015</button>
 <button class="purple" onclick="quick('2x+56=67')">2x+56=67</button>
 <button class="purple" onclick="quick('X^2=4')">X²=4</button>
@@ -78,12 +80,11 @@ img{width:100%;border-radius:10px;margin-top:10px}
 <h3>🧠 Manual Sikhao</h3>
 <input id="tq" placeholder="Prasna"><input id="ta" placeholder="Uttara" style="margin-top:8px"><button class="blue" onclick="saveTeach()">💾 Sikhao</button>
 </div>
-<p class="small">© Karunakar Hazra | KPDH Research | V12 FIXED</p>
+<p class="small">© Karunakar Hazra | KPDH Research | V13 FIXED</p>
 <script>
 let learned = JSON.parse(localStorage.getItem('bikrant_learned')||'[]');
 let lastOCR = "";
 const G=9.80665, PI=Math.PI;
-// ===== FIX 1: BACKEND WAIT BUG - Math Age, Backend Pache =====
 async function askBackend(text){
   try{
     let res = await fetch('http://127.0.0.1:5000/api/detect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})});
@@ -94,9 +95,7 @@ function goWithBackend(){
   go();
   askBackend(document.getElementById('q').value.trim()).then(backend=>{
     let a=document.getElementById('answer');
-    if(backend.language && backend.language!=='offline'){
-      a.innerHTML+=`\n🌐 Backend NLP: Bhasa = ${backend.language}`;
-    }
+    if(backend.language && backend.language!=='offline'){ a.innerHTML+=`\n🌐 Backend NLP: Bhasa = ${backend.language}`; }
   });
 }
 function derivativePoly(expr){
@@ -148,7 +147,6 @@ let q=qRaw.toLowerCase().trim();
 let nums=q.match(/-?\d+\.?\d*/g)||[];let n=nums.map(Number);
 let out=document.getElementById('answer');let draw=document.getElementById('drawing');draw.innerHTML='';
 let R=(title,formula,final)=>{out.innerHTML=`${title}\nFormula: ${formula}\n✅ Final Output: ${final}`;return true;};
-// ===== FIX 2: SINGLE WORD - Veda / Math / Physics =====
 if(q==='veda'||q==='ved'||q==='vedas'){
   out.innerHTML=`🕉️ Reasoning: VEDA - FULL\n✅ Final Output: Veda 4 ta - Rigveda (Praise Knowledge), Samaveda (Song Knowledge), Yajurveda (Prose Mantras), Atharvaveda (Everyday Life)\n\n👉 Adhika Janiba Paain Lekho: Rigveda kana / Samaveda kana`;return;
 }
@@ -164,8 +162,34 @@ if(q.includes('bisect')&&q.includes('angle')){out.innerHTML=`📐 CONSTRUCTION -
 if(q.includes('perpendicular bisector')){out.innerHTML=`📐 CONSTRUCTION - PERPENDICULAR BISECTOR\n✅ Steps:\n1. AB Rekha Tano\n2. A ru Bada Arc, B ru Saman Arc - P, Q re Katile\n3. P ru Q ku Rekha Tano\n✅ Final: AM=MB, 90°`;draw.innerHTML=`<svg width="300" height="200" viewBox="0 0 300 200"><line x1="40" y1="100" x2="260" y2="100" stroke="black" stroke-width="2"/><line x1="150" y1="20" x2="150" y2="180" stroke="green" stroke-width="3"/><circle cx="40" cy="100" r="4" fill="black"/><circle cx="260" cy="100" r="4" fill="black"/><text x="30" y="120" font-size="14">A</text><text x="260" y="120" font-size="14">B</text><text x="155" y="120" font-size="14">M</text></svg>`;return;}
 if(q.includes('60 degree')){out.innerHTML=`📐 CONSTRUCTION - 60°\n✅ Steps: OA Tano, O ru Arc, B ru Saman Arc - C, O ru C ku Rekha\n✅ Final: ∠AOC = 60°`;draw.innerHTML=`<svg width="300" height="200" viewBox="0 0 300 200"><line x1="40" y1="160" x2="260" y2="160" stroke="black" stroke-width="2"/><line x1="40" y1="160" x2="145" y2="70" stroke="black" stroke-width="2"/><text x="30" y="180" font-size="14">O</text><text x="260" y="175" font-size="14">A</text><text x="80" y="150" font-size="13" fill="red">60°</text></svg>`;return;}
 if(q.includes('equilateral')){out.innerHTML=`🔺 CONSTRUCTION - EQUILATERAL TRIANGLE\n✅ Steps: BC=6cm, B ru Arc, C ru Arc - A re Katila, AB+AC Jog\n✅ Final: AB=BC=CA=6cm, Sabu Kona 60°`;draw.innerHTML=`<svg width="300" height="220" viewBox="0 0 300 220"><polygon points="150,30 40,180 260,180" fill="none" stroke="black" stroke-width="2"/><text x="145" y="20" font-size="14">A</text><text x="20" y="200" font-size="14">B</text><text x="260" y="200" font-size="14">C</text><text x="130" y="200" font-size="12">6 cm</text></svg>`;return;}
+// ===== POWER EQUATION - X^n + C = D FIXED FIRST =====
 if(q.includes('=')&&q.includes('x')&&q.includes('^')){
   let qq=q.replace(/\s/g,'');
+  // X^2 +5 = 67
+  let mc = qq.match(/^x\^2([\+\-]\d+\.?\d*)=(-?\d+\.?\d*)$/);
+  if(mc){
+    let c = parseFloat(mc[1]); let d = parseFloat(mc[2]); let val = d - c;
+    if(val < 0){ out.innerHTML=`📐 MATH ENGINE - QUADRATIC\nEquation: x² + ${c} = ${d}\n✅ Final Output: No Real Roots (x² = ${val})`;return; }
+    let r = Math.sqrt(val); if(Math.abs(r-Math.round(r))<0.001) r=Math.round(r); else r=r.toFixed(3);
+    out.innerHTML=`📐 Reasoning: MATH ENGINE - QUADRATIC\nEquation: x² + ${c} = ${d}\nStep 1: x² = ${d} - ${c} = ${val}\nStep 2: x = ±√${val}\n✅ Final Output: x = ${r} , x = -${r}`;return;
+  }
+  // 2X^2 +5 = 67
+  let mc2 = qq.match(/^(-?\d*\.?\d*)x\^2([\+\-]\d+\.?\d*)=(-?\d+\.?\d*)$/);
+  if(mc2){
+    let a = mc2[1]===''||mc2[1]==='+'?1:mc2[1]==='-'?-1:parseFloat(mc2[1]);
+    let c = parseFloat(mc2[2]); let d = parseFloat(mc2[3]); let val = (d - c)/a;
+    if(val < 0){ out.innerHTML=`📐 MATH ENGINE - QUADRATIC\n✅ Final Output: No Real Roots`;return; }
+    let r = Math.sqrt(val); if(Math.abs(r-Math.round(r))<0.001) r=Math.round(r); else r=r.toFixed(3);
+    out.innerHTML=`📐 Reasoning: MATH ENGINE - QUADRATIC\nEquation: ${a}x² + ${c} = ${d}\nStep: x² = ${val}\n✅ Final Output: x = ${r} , x = -${r}`;return;
+  }
+  // X^3 +5 = 32 General
+  let mc3 = qq.match(/^x\^(\d+)([\+\-]\d+\.?\d*)=(-?\d+\.?\d*)$/);
+  if(mc3){
+    let pw = parseInt(mc3[1]); let c = parseFloat(mc3[2]); let d = parseFloat(mc3[3]); let val = d - c;
+    let r = Math.pow(Math.abs(val), 1/pw); if(Math.abs(r-Math.round(r))<0.001) r=Math.round(r); else r=r.toFixed(3);
+    if(pw%2===0){ out.innerHTML=`📐 Reasoning: MATH ENGINE - HIGHER POWER\nEquation: x^${pw} + ${c} = ${d}\nStep: x^${pw} = ${val}\n✅ Final Output: x = ${r} , x = -${r}`;return; }
+    else { out.innerHTML=`📐 Reasoning: MATH ENGINE - HIGHER POWER\nEquation: x^${pw} + ${c} = ${d}\nStep: x^${pw} = ${val}\n✅ Final Output: x = ${r}`;return; }
+  }
   let mn=qq.match(/^x\^(\d+)=(-?\d+\.?\d*)$/);
   if(mn){let pw=parseInt(mn[1]),c=parseFloat(mn[2]),r=Math.pow(Math.abs(c),1/pw);if(Math.abs(r-Math.round(r))<0.001) r=Math.round(r);else r=r.toFixed(3);if(pw%2===0) return R('📐 MATH ENGINE - HIGHER POWER',`x^${pw}=${c} -> x=±${c}^(1/${pw})`,`x=${r}, x=-${r}`);else return R('📐 MATH ENGINE - HIGHER POWER',`x^${pw}=${c}`,`x=${r}`);}
   let mn2=qq.match(/^(-?\d*\.?\d*)x\^(\d+)=(-?\d+\.?\d*)$/);
@@ -274,7 +298,6 @@ if(q.startsWith('simple interest')&&n.length>=3) return R('📐 SI','SI=P x R x 
 let clean=q.replace(/×/g,'*').replace(/÷/g,'/');
 let m=clean.match(/(\d+\.?\d*)\s*([\+\-\*\/])\s*(\d+\.?\d*)/);
 if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),op=m[2];let r=op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:a/b;return R('📐 MATH ENGINE',`${a} ${op} ${b}`,r);}
-// ===== FIX 2: DB SEARCH - Ulta Bi Khojiba =====
 for(let key in DB){
   for(let it of DB[key].items){
     let k=it[0].toLowerCase();
